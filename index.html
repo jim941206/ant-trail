@@ -394,6 +394,16 @@
     .record-meta div { display: flex; gap: var(--space-xs); min-width: 0; }
     .record-meta dt { flex: none; color: var(--color-muted); }
     .record-actions { display: flex; gap: var(--space-xs); }
+
+    /* ---------- Sending to the course spreadsheet, GPS, sign-in ---------- */
+    .field-label { font-size: var(--text-xs); font-weight: 500; line-height: 1.4; color: var(--color-muted); }
+    .geo-box, .login-box { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); min-height: 52px; }
+    .geo-box { padding: var(--space-xs) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-3); }
+    .geo-box output { flex: 1 1 14em; min-width: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .sync-status { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+    .sync-note { max-width: 72ch; margin-top: var(--space-md); font-size: var(--text-xs); line-height: 1.6; color: var(--color-muted); }
+    .chip-wait { background: var(--color-paper-3); }
+    .record-actions { flex-wrap: wrap; }
     @media (min-width: 45rem) { .record { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } }
 
     /* ---------- Results page ---------- */
@@ -713,7 +723,7 @@
       <div class="container">
         <header class="page-head">
           <h1>五分鐘雙向計數與紀錄表單</h1>
-          <p class="lead">先用計數器看滿 5 分鐘，再把結果填進表單儲存。紀錄只存在這台裝置的瀏覽器裡，請記得匯出 CSV 備份。</p>
+          <p class="lead">先用計數器看滿 5 分鐘，再把結果填進表單儲存。紀錄會先存在這台裝置；填好下方的回傳設定後，每儲存一筆就會傳到課程的試算表。</p>
         </header>
 
         <div class="record-grid">
@@ -758,6 +768,48 @@
           </section>
 
           <div class="stack">
+            <section class="panel" id="sync" aria-labelledby="sync-title">
+              <div class="panel-head">
+                <div>
+                  <h2 id="sync-title">回傳到課程試算表</h2>
+                  <p>填一次就會記住。沒填也能先記錄，之後再補傳。</p>
+                </div>
+                <p class="panel-aside" id="sync-badge" role="status">尚未設定</p>
+              </div>
+              <div class="form-grid">
+                <div class="field" id="login-field" hidden>
+                  <p class="field-label">Google 登入，回傳時用來確認是本人</p>
+                  <div class="login-box" id="login-out">
+                    <div id="login-button"></div>
+                    <span class="sync-status" id="login-msg"></span>
+                  </div>
+                  <div class="login-box" id="login-in" hidden>
+                    <span class="sync-status" id="login-who"></span>
+                    <button type="button" class="btn btn-sm" id="login-signout">登出</button>
+                  </div>
+                </div>
+                <div class="field s-3 m-3">
+                  <label for="sync-name">姓名</label>
+                  <input type="text" id="sync-name" autocomplete="name" />
+                </div>
+                <div class="field s-3 m-3">
+                  <label for="sync-sid">學號</label>
+                  <input type="text" id="sync-sid" class="num" autocomplete="off" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="sync-url">試算表接收網址（GAS）</label>
+                  <input type="url" id="sync-url" class="num" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" />
+                  <p class="field-error" id="err-sync-url" hidden></p>
+                  <div class="field-tools">
+                    <button type="button" class="btn btn-sm" id="sync-test">測試連線</button>
+                    <button type="button" class="btn btn-sm" id="sync-flush" hidden></button>
+                    <span class="sync-status" id="sync-status" role="status"></span>
+                  </div>
+                </div>
+              </div>
+              <p class="sync-note">回傳時，網頁會把這筆紀錄、GPS 位置、你填的姓名和學號（有登入時加上 Google 帳號的信箱）傳到課程的 Google 試算表。不想回傳，把接收網址留空即可，紀錄仍會留在這台裝置。<a href="privacy.html">隱私權說明</a></p>
+            </section>
+
             <form class="panel" id="record-form" novalidate>
               <div class="panel-head">
                 <div>
@@ -770,6 +822,13 @@
               <input type="hidden" id="edit-record-id" value="" />
 
               <div class="form-grid">
+                <div class="field" id="geo-field">
+                  <p class="field-label">GPS 定位，儲存時記下當時的位置</p>
+                  <div class="geo-box">
+                    <output id="geo-text" aria-live="polite">尚未定位</output>
+                    <button type="button" class="btn btn-sm" id="geo-refresh">取得定位</button>
+                  </div>
+                </div>
                 <div class="field m-3">
                   <label for="rec-point">觀察點編號 <span class="req">*</span></label>
                   <select id="rec-point">
@@ -1080,6 +1139,8 @@
     const STORAGE_KEY_DRAFT = 'tku_ant_trail_draft_v1';
     const STORAGE_KEY_QUIZ = 'tku_ant_trail_quiz_v1';
     const STORAGE_KEY_REPORT = 'tku_ant_trail_report_v1';
+    const STORAGE_KEY_SYNC = 'tku_ant_trail_sync_v1';
+    const STORAGE_KEY_QUIZ_SENT = 'tku_ant_trail_quiz_sent_v1';
 
     /**
      * Completion report (optional): how the teacher learns who finished.
@@ -1088,6 +1149,16 @@
      * swaps in the real numbers. Left empty, the report block does not appear at all.
      */
     const REPORT_FORM_LINK = 'https://docs.google.com/forms/d/e/1FAIpQLSchZJ0AExzZpY_sIDLOXsITgF8awCGHTHsmHbCGo7lqm2afTw/viewform?usp=pp_url&entry.511392420=SCORE&entry.1500100748=RECORDS';
+
+    /**
+     * Sending to the course spreadsheet (optional).
+     * GAS_URL_DEFAULT: the web-app address of the course's Google Apps Script receiver (ends in /exec). It is
+     * offered as the starting value of the "接收網址" box; each device can still type its own, which is remembered.
+     * GOOGLE_CLIENT_ID: the OAuth client ID for "Sign in with Google". Set it here and in Code.gs together;
+     * with it set, nothing is sent until the person has signed in. Left empty, sign-in is not shown.
+     */
+    const GAS_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxH7_44dcc1pGM1tnNqTH-3ESb7JxVbs2XQCNQhrBOe0E591uNAqoGprswgsvCQdw/exec';
+    const GOOGLE_CLIENT_ID = '889495007883-idtia6n53qhqmfjlci5s8iqlcqanhdh2.apps.googleusercontent.com';
 
     // localStorage can throw (private mode, storage full, blocked by the browser), so every access is guarded.
     const store = {
@@ -1157,6 +1228,7 @@
       document.title = VIEW_TITLES[view] ? `${VIEW_TITLES[view]}｜螞蟻上班中` : SITE_TITLE;
 
       if (view === 'results') renderResults();
+      if (view === 'record') enterRecordView();
 
       if (anchor) {
         const card = anchor.closest('.site');
@@ -2175,6 +2247,11 @@
       }
 
       const editing = !!$('#edit-record-id').value;
+      // The position belongs to the moment of observation: a new record takes the current fix, an edited one keeps its own.
+      const earlier = records.find(r => r.id === record.id);
+      record.gps = earlier ? earlier.gps || '' : geo.text;
+      record.gpsAcc = earlier ? (earlier.gpsAcc ?? null) : geo.acc;
+      record.sync = 'pending'; // a changed record has to be sent again
       if (editing) {
         const index = records.findIndex(r => r.id === record.id);
         if (index !== -1) records[index] = record; else records.unshift(record);
@@ -2194,7 +2271,11 @@
         syncStatusFields();
         saveDraft();
       }
-      if (stored) showToast(editing ? '已更新這筆觀察紀錄。' : '紀錄已儲存在這台裝置。下一場開始前記得重設計數器。', 'success');
+      if (!stored) return;
+      const blocker = syncBlocker();
+      if (!sync.url) showToast(editing ? '已更新這筆觀察紀錄。' : '紀錄已儲存在這台裝置。下一場開始前記得重設計數器。', 'success');
+      else if (blocker) showToast(`紀錄已儲存在這台裝置，還沒回傳：${blocker}。`);
+      else { showToast('紀錄已儲存，正在回傳到課程試算表。'); sendRecord(record); }
     }
 
     function exitEditMode() {
@@ -2267,6 +2348,7 @@
     const whenKey = r => `${r.date || ''} ${r.time || ''}`;
 
     function renderRecords() {
+      renderSync();
       $('#saved-count').textContent = records.length;
       $('#local-count').textContent = records.length;
       const box = $('#records');
@@ -2287,6 +2369,7 @@
                 <strong class="record-point">觀察點 ${esc(rec.point)}</strong>
                 <span class="record-when num">${esc(rec.date)} ${esc(rec.time)}</span>
                 <span class="chip ${missing ? 'chip-na' : 'chip-ok'}">${esc(rec.status)}</span>
+                ${sync.url ? `<span class="chip ${isSent(rec) ? 'chip-ok' : 'chip-wait'}">${isSent(rec) ? '已回傳' : '尚未回傳'}</span>` : ''}
               </div>
               ${missing
                 ? '<p class="record-line"><strong>缺值留空</strong>，不計通過率</p>'
@@ -2299,10 +2382,12 @@
               <dl class="record-meta">
                 <div><dt>觀察者</dt><dd>${esc(rec.observer)}</dd></div>
                 <div><dt>影像</dt><dd>${esc(rec.media)}</dd></div>
+                ${rec.gps ? `<div><dt>GPS</dt><dd class="num">${esc(rec.gps)}</dd></div>` : ''}
                 ${rec.notes ? `<div><dt>備註</dt><dd>${esc(rec.notes)}</dd></div>` : ''}
               </dl>
             </div>
             <div class="record-actions">
+              ${sync.url && !isSent(rec) ? `<button type="button" class="btn btn-sm" data-send="${esc(rec.id)}">回傳</button>` : ''}
               <button type="button" class="btn btn-sm" data-edit="${esc(rec.id)}">編輯</button>
               <button type="button" class="btn btn-sm ${armed ? 'is-armed' : ''}" data-delete="${esc(rec.id)}">${armed ? '再按一次確認刪除' : '刪除'}</button>
             </div>
@@ -2317,7 +2402,8 @@
         '天氣', '地表狀況', '日照情況',
         '方向一定義', '方向二定義',
         '方向一隻次', '方向二隻次', '總通過隻次(5分鐘)', '每分鐘通過率(隻次/分鐘)',
-        '有效分鐘數', '場次狀態', '影像檔名編號', '現場觀察與搬運備註'
+        '有效分鐘數', '場次狀態', '影像檔名編號', '現場觀察與搬運備註',
+        'GPS', 'GPS精確度(公尺)'
       ];
       const cell = value => {
         if (value === null || value === undefined) return '""';
@@ -2335,7 +2421,8 @@
         const rate = rateIsValid(r) ? ((r.dir1 + r.dir2) / 5).toFixed(2) : '';
         return [
           r.point, r.date, r.time, r.observer, r.weather, r.ground, r.sunlight, r.dir1Def, r.dir2Def,
-          missing ? '' : r.dir1, missing ? '' : r.dir2, total, rate, r.minutes, r.status, r.media, r.notes
+          missing ? '' : r.dir1, missing ? '' : r.dir2, total, rate, r.minutes, r.status, r.media, r.notes,
+          r.gps || '', r.gpsAcc ?? ''
         ].map(cell).join(',');
       });
       // UTF-8 BOM so Excel opens Traditional Chinese correctly.
@@ -2401,15 +2488,288 @@
       $('#records').addEventListener('click', e => {
         const edit = e.target.closest('[data-edit]');
         const del = e.target.closest('[data-delete]');
+        const send = e.target.closest('[data-send]');
         if (edit) editRecord(edit.dataset.edit);
         else if (del) requestDelete(del.dataset.delete);
+        else if (send) sendOne(send.dataset.send);
       });
+      loadSync();
+      initSync();
 
       renderTimer();
       renderResetButton(false);
       renderLiveCounts();
       loadDraft();
       loadRecords();
+    }
+
+    /**
+     * 4b. SENDING TO THE COURSE SPREADSHEET: GPS, THE APPS SCRIPT RECEIVER, GOOGLE SIGN-IN
+     * A record is always saved on this device first. Sending is a second step that can fail and be retried,
+     * so every record carries its own state (sync: 'pending' or 'sent').
+     */
+    const GAS_URL_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+    const sync = { url: '', name: '', autoName: '', studentId: '', busy: false };
+    const auth = { credential: '', exp: 0, email: '', name: '', ready: false, failed: false, drawn: false };
+    const geo = { text: '', acc: null, state: 'idle', asked: false };
+    const loginRequired = () => !!GOOGLE_CLIENT_ID;
+    const loggedIn = () => !!auth.credential && Date.now() < auth.exp - 30000;
+    const syncUrl = () => (GAS_URL_PATTERN.test(sync.url) ? sync.url : '');
+    const isSent = rec => rec.sync === 'sent';
+
+    function loadSync() {
+      const saved = store.get(STORAGE_KEY_SYNC, null) || {};
+      sync.url = (typeof saved.url === 'string' && saved.url) || GAS_URL_DEFAULT;
+      sync.name = typeof saved.name === 'string' ? saved.name : '';
+      sync.studentId = typeof saved.studentId === 'string' ? saved.studentId : '';
+      sync.autoName = typeof saved.autoName === 'string' ? saved.autoName : '';
+    }
+    function saveSync() { store.set(STORAGE_KEY_SYNC, { url: sync.url, name: sync.name, studentId: sync.studentId, autoName: sync.autoName }); }
+
+    // Why nothing can be sent yet, in words for the person; an empty string means it can.
+    function syncBlocker() {
+      if (!syncUrl()) return sync.url ? '接收網址的格式不對' : '還沒填接收網址';
+      if (loginRequired() && !loggedIn()) return '還沒用 Google 帳號登入';
+      if (!sync.name.trim() || !sync.studentId.trim()) return '還沒填姓名和學號';
+      return '';
+    }
+
+    async function postToSheet(payload) {
+      const res = await fetch(syncUrl(), {
+        method: 'POST',
+        // text/plain keeps this a "simple" request, which an Apps Script web app accepts from another site.
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...payload, name: sync.name.trim(), studentId: sync.studentId.trim(), credential: auth.credential, app: 'ant-trail' })
+      });
+      const data = await res.json();
+      if (data && data.code === 'login') { auth.credential = ''; auth.exp = 0; }
+      if (!data || data.status !== 'ok') throw new Error((data && data.message) || '接收端沒有回覆成功');
+      return data;
+    }
+
+    const placeLabel = point => {
+      const site = SITES.find(s => s.id === point);
+      return site ? `觀察點 ${site.id}（${site.name}）` : `觀察點 ${point}`;
+    };
+
+    async function sendRecord(rec, quiet) {
+      if (syncBlocker()) return false;
+      try {
+        const { sync: state, ...fields } = rec;
+        await postToSheet({ type: 'record', place: placeLabel(rec.point), record: fields });
+        const live = records.find(r => r.id === rec.id);
+        if (live) { live.sync = 'sent'; store.set(STORAGE_KEY_RECORDS, records); }
+        if (!quiet) showToast('這筆紀錄已回傳到課程試算表。', 'success');
+        return true;
+      } catch (e) {
+        if (!quiet) showToast(`紀錄留在這台裝置，回傳沒有成功：${e.message}。稍後可以再按「回傳」。`, 'error');
+        return false;
+      } finally {
+        renderRecords();
+      }
+    }
+
+    function sendOne(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      const blocker = syncBlocker();
+      if (blocker) { showToast(`還不能回傳：${blocker}。`, 'error'); $('#sync').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' }); return; }
+      sendRecord(rec);
+    }
+
+    // Sends everything that has not gone out yet: records first, then a finished quiz.
+    async function flushPending(quiet) {
+      if (sync.busy || syncBlocker()) return;
+      sync.busy = true;
+      let ok = 0, bad = 0;
+      for (const rec of records.filter(r => !isSent(r))) { if (await sendRecord(rec, true)) ok += 1; else bad += 1; }
+      sync.busy = false;
+      if (quizComplete() && !quizIsSent()) await sendQuiz(true);
+      if (bad) showToast(`補傳完成：成功 ${ok} 筆，${bad} 筆沒有成功，稍後再試。`, 'error');
+      else if (ok) showToast(`已補傳 ${ok} 筆紀錄到課程試算表。`, 'success');
+      else if (!quiet) showToast('沒有需要補傳的紀錄。');
+      renderSync();
+    }
+
+    function renderSync() {
+      const pending = records.filter(r => !isSent(r)).length;
+      const blocker = syncBlocker();
+      $('#sync-badge').textContent = !sync.url ? '尚未設定' : blocker ? `還不能回傳：${blocker}` : pending ? `${pending} 筆尚未回傳` : '已就緒';
+      const flush = $('#sync-flush');
+      flush.hidden = !pending || !!blocker;
+      flush.textContent = `補傳尚未回傳的 ${pending} 筆`;
+      $('#login-field').hidden = !loginRequired();
+      if (!loginRequired()) return;
+      const signedIn = loggedIn();
+      $('#login-in').hidden = !signedIn;
+      $('#login-out').hidden = signedIn;
+      if (signedIn) { $('#login-who').textContent = `已登入：${auth.name}（${auth.email}）`; return; }
+      $('#login-msg').textContent = auth.failed ? '登入元件沒有載入，請確認網路後重新整理。' : auth.ready ? '' : '登入元件載入中';
+      if (auth.ready && !auth.drawn) {
+        window.google.accounts.id.renderButton($('#login-button'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'zh-TW' });
+        auth.drawn = true;
+      }
+    }
+
+    /* ----- Google sign-in (only when GOOGLE_CLIENT_ID is set) ----- */
+    function decodeJwt(token) {
+      try {
+        const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part), c => c.charCodeAt(0))));
+      } catch (e) { return null; }
+    }
+
+    // The credential is kept in memory only; it lasts about an hour and is checked again by the receiver.
+    function onCredential(response) {
+      const info = response && response.credential ? decodeJwt(response.credential) : null;
+      if (!info) return;
+      auth.credential = response.credential;
+      auth.exp = Number(info.exp) * 1000;
+      auth.email = info.email || '';
+      auth.name = info.name || '';
+      if (auth.name && (!sync.name.trim() || sync.name === sync.autoName)) {
+        sync.name = sync.autoName = auth.name;
+        $('#sync-name').value = auth.name;
+        saveSync();
+      }
+      renderSync();
+      flushPending(true);
+    }
+
+    function initLogin() {
+      if (!loginRequired()) return;
+      const tag = document.createElement('script');
+      tag.src = 'https://accounts.google.com/gsi/client';
+      tag.async = true;
+      tag.onload = () => {
+        try {
+          window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onCredential, auto_select: true });
+          auth.ready = true;
+        } catch (e) { auth.failed = true; }
+        renderSync();
+      };
+      tag.onerror = () => { auth.failed = true; renderSync(); };
+      document.head.appendChild(tag);
+    }
+
+    /* ----- GPS ----- */
+    const GEO_TEXT = {
+      idle: '尚未定位', locating: '定位中', unsupported: '這個瀏覽器不支援定位，紀錄不會附上 GPS。',
+      denied: '沒有定位權限，紀錄不會附上 GPS。到瀏覽器設定允許定位後再按一次。', failed: '這次沒有定位成功，可以再試一次。'
+    };
+    function renderGeo() {
+      $('#geo-text').textContent = geo.state === 'ok' ? `${geo.text}（精確度約 ${geo.acc} 公尺）` : GEO_TEXT[geo.state];
+      const btn = $('#geo-refresh');
+      btn.textContent = geo.state === 'ok' ? '重新定位' : '取得定位';
+      btn.disabled = geo.state === 'locating';
+    }
+    function requestGeo() {
+      if (!('geolocation' in navigator)) { geo.state = 'unsupported'; renderGeo(); return; }
+      geo.state = 'locating';
+      renderGeo();
+      navigator.geolocation.getCurrentPosition(pos => {
+        geo.text = `${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+        geo.acc = Math.round(pos.coords.accuracy);
+        geo.state = 'ok';
+        renderGeo();
+      }, err => {
+        geo.state = err && err.code === 1 ? 'denied' : 'failed';
+        renderGeo();
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+    }
+    // Opening the record page asks for the position once; after that the button does it.
+    function enterRecordView() {
+      if (geo.asked) return;
+      geo.asked = true;
+      requestGeo();
+    }
+
+    async function testReceiver() {
+      const status = $('#sync-status');
+      const slot = $('#err-sync-url');
+      slot.hidden = true;
+      if (!syncUrl()) {
+        slot.textContent = sync.url ? '網址要像 https://script.google.com/macros/s/…/exec 這樣，結尾是 /exec。' : '請先貼上接收網址。';
+        slot.hidden = false;
+        status.textContent = '';
+        return;
+      }
+      status.textContent = '連線中';
+      try {
+        const data = await (await fetch(syncUrl())).json();
+        if (!data || data.status !== 'online') throw new Error('回應不是預期的格式');
+        const mismatch = (data.login === 'required') !== loginRequired();
+        status.textContent = mismatch
+          ? '接收端有回應，但登入設定和這個網頁不一致，請通知課程管理者。'
+          : `${data.message || '接收端運作正常。'}`;
+      } catch (e) {
+        status.textContent = '連不上接收端，請檢查網址和網路。';
+      }
+    }
+
+    function initSync() {
+      $('#sync-url').value = sync.url;
+      $('#sync-name').value = sync.name;
+      $('#sync-sid').value = sync.studentId;
+      $('#sync').addEventListener('input', e => {
+        if (e.target.id === 'sync-url') { sync.url = e.target.value.trim(); $('#err-sync-url').hidden = true; $('#sync-status').textContent = ''; }
+        else if (e.target.id === 'sync-name') sync.name = e.target.value;
+        else if (e.target.id === 'sync-sid') sync.studentId = e.target.value;
+        else return;
+        saveSync();
+        renderRecords();
+      });
+      $('#sync-test').addEventListener('click', testReceiver);
+      $('#sync-flush').addEventListener('click', () => flushPending(false));
+      $('#login-signout').addEventListener('click', () => {
+        try { window.google.accounts.id.disableAutoSelect(); } catch (e) { /* ignore */ }
+        auth.credential = ''; auth.exp = 0;
+        renderSync();
+      });
+      $('#geo-refresh').addEventListener('click', requestGeo);
+      renderGeo();
+      renderSync();
+    }
+
+    /* ----- Quiz result ----- */
+    const quizComplete = () => QUIZ.every(q => quiz.submitted[q.id]);
+    const quizAttempt = () => `quiz_${QUIZ.map(q => quiz.answers[q.id]).join('')}`;
+    const quizIsSent = () => { const sent = store.get(STORAGE_KEY_QUIZ_SENT, null); return !!sent && sent.attempt === quizAttempt(); };
+
+    async function sendQuiz(quiet) {
+      if (!quizComplete() || syncBlocker()) return false;
+      const now = new Date();
+      const when = `${localDate()} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      const score = QUIZ.filter(q => quiz.answers[q.id] === q.correct).length;
+      try {
+        await postToSheet({
+          type: 'quiz', attempt: quizAttempt(), when, score, total: QUIZ.length, records: records.length,
+          answers: QUIZ.map(q => `${q.id}${'ABCD'[quiz.answers[q.id]] || '?'}${quiz.answers[q.id] === q.correct ? '○' : '×'}`).join(' ')
+        });
+        store.set(STORAGE_KEY_QUIZ_SENT, { attempt: quizAttempt(), when });
+        if (!quiet) showToast('測驗成績已回傳到課程試算表。', 'success');
+        return true;
+      } catch (e) {
+        if (!quiet) showToast(`成績回傳沒有成功：${e.message}。`, 'error');
+        return false;
+      } finally {
+        renderScoreboard(false);
+      }
+    }
+
+    // Shown in the quiz summary once a receiver address is set; until then the Google Form link is used.
+    function quizSyncHTML() {
+      if (!sync.url) return '';
+      const sent = store.get(STORAGE_KEY_QUIZ_SENT, null);
+      const blocker = syncBlocker();
+      const body = quizIsSent()
+        ? `<p>這次的成績已在 ${esc(sent.when)} 回傳到課程試算表。</p>`
+        : blocker
+          ? `<p>成績還沒回傳：${esc(blocker)}。到<a href="#sync">現場紀錄頁的回傳設定</a>補好之後，回來按下面的按鈕。</p>
+             <div><button type="button" class="btn btn-primary" data-quiz-send>回傳成績</button></div>`
+          : `<p>成績還沒回傳到課程試算表。</p>
+             <div><button type="button" class="btn btn-primary" data-quiz-send>回傳成績</button></div>`;
+      return `<div class="report"><h3>回傳成績</h3>${body}</div>`;
     }
 
     /**
@@ -2756,7 +3116,7 @@
           <p class="summary-score">你的總分 <b>${score} / ${total}</b> 分</p>
           <p>${message}</p>
           ${wrong.length ? `<ul>${wrong.map(q => `<li>第 ${q.id} 題：<a href="${q.review.href}">${esc(q.review.label)}</a></li>`).join('')}</ul>` : ''}
-          ${reportHTML(score, total)}
+          ${quizSyncHTML() || reportHTML(score, total)}
           <div><button type="button" class="btn" data-quiz-reset>清除答案，重新測驗</button></div>
         </div>`;
       summary.hidden = false;
@@ -2833,10 +3193,18 @@
         $(`#q-${id}`).outerHTML = questionHTML(q);
         const allDone = QUIZ.every(item => quiz.submitted[item.id]);
         renderScoreboard(allDone);
+        if (allDone) sendQuiz(true); // goes out by itself when everything needed is already filled in
         if (!allDone) $(`#q-fb-${id}`).focus({ preventScroll: true });
       });
       $('#quiz-reset').addEventListener('click', resetQuiz);
-      $('#quiz-summary').addEventListener('click', e => { if (e.target.closest('[data-quiz-reset]')) resetQuiz(); });
+      $('#quiz-summary').addEventListener('click', e => {
+        if (e.target.closest('[data-quiz-reset]')) resetQuiz();
+        else if (e.target.closest('[data-quiz-send]')) {
+          const blocker = syncBlocker();
+          if (blocker) showToast(`還不能回傳：${blocker}。`, 'error');
+          else sendQuiz(false);
+        }
+      });
     }
 
     /**
@@ -2848,6 +3216,7 @@
       initRecorder();
       initResults();
       initQuiz();
+      initLogin();
       route(true);
       requestAnimationFrame(frame);
     }
