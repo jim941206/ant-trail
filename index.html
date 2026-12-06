@@ -18,12 +18,13 @@
      * hero: Settled · nav: edge-aligned · footer: index columns · imagery: the product · signature: the counting demo that opens as a field notebook card
      * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
     /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, three tool screens each had boxed panels of equal weight; only the counter card lifts now, everything else sits on ruled paper */
-    /* Hallmark · Floor 0 FAIL · Reflex 0 (1 waived: 59) · hero-review: not run · finish-review: subagent, 8 findings, 8 resolved; left as built: the hero demo and site A share one scene, and the practice panel keeps plain keys */
+    /* Hallmark · Floor 0 FAIL · Reflex 0 (2 waived: 59, 39b) · hero-review: not run · finish-review: subagent, 8 findings, 8 resolved; left as built: the hero demo and site A share one scene, and the practice panel keeps plain keys */
     /* Hallmark · revision 2 · the headline now states the task, the three steps run as a row at the foot of the hero, and one observation site shows at a time behind a three-way switch, its stage large and its marker notes beside it, the setup and sample finding folded; home is 3745px at 1440, was 5215px */
     /* Hallmark · dismissed 70 · the flagged string is the is-right class on a quiz answer scored in the browser; no form on this page claims to send anything */
     /* Hallmark · dismissed 77 · the home view holds six sections (hero, counting rules, field rules, routes, closing, footer); the router wraps each view in main > div, so the counter sees one; rechecked with the wrapper swapped out */
     /* Hallmark · waive 59 · the ink closing band and a hairline rule separate the footer, and the paper changes there · the router wraps the home view in main > div, which hides that band from the gap measure; 65px is the real gap after a colour change */
     /* Hallmark · dismissed F25 · under 40rem each results row restacks with a label on every figure; the cells flagged are the visually hidden header row kept for screen readers */
+    /* Hallmark · waive 39b · the only 40px control is the Sign in with Google button, which Google draws inside its own frame at its largest size · its branding rules forbid restyling or replacing that button, and every control this page draws stands 44px or taller */
     /* Hallmark · answered F4 · tangerine fills one action per screen; the second hero key is Furrow's white moulded secondary, and ink keys only start a tool (practice round, timer, quiz answer) */
 
     /* =========================================================
@@ -401,6 +402,15 @@
     .geo-box { padding: var(--space-xs) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-3); }
     .geo-box output { flex: 1 1 14em; min-width: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .sync-status { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+    /* Sign-in on the home page: the first thing to do, so it sits right under the headline. */
+    .join { max-width: 34rem; margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+    .join-title { max-width: none; font-size: var(--text-lg); line-height: 1.3; }
+    .join-hint { margin-block: var(--space-2xs) var(--space-md); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+    .join .login-box { margin-top: var(--space-sm); }
+    .join + .hero-actions { margin-top: var(--space-lg); }
+    .who { display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+    .who.is-in { border-color: var(--color-green-soft); background: var(--color-green-soft); }
+    @media (hover: hover) { .who:hover { background: var(--color-paper-3); } }
     .sync-note { max-width: 72ch; margin-top: var(--space-md); font-size: var(--text-xs); line-height: 1.6; color: var(--color-muted); }
     .chip-wait { background: var(--color-paper-3); }
     .record-actions { flex-wrap: wrap; }
@@ -608,6 +618,7 @@
         <a href="#results" data-nav="results">調查結果</a>
         <a href="#quiz" data-nav="quiz">六題測驗</a>
       </nav>
+      <a class="who" id="who" href="#join" hidden>登入</a>
     </div>
   </header>
 
@@ -622,6 +633,29 @@
           <div class="intro-copy">
             <h1>5 分鐘，數一數有幾隻螞蟻越線</h1>
             <p class="lead">淡江校園的螞蟻路線觀察活動：在三個觀察點各設一條假想的線，數 5 分鐘內雙向通過的螞蟻。</p>
+            <!-- Sign in once here; the record page and the quiz then send under this identity. -->
+            <section class="join" id="join" aria-labelledby="join-title" hidden>
+              <h2 class="join-title" id="join-title">先登入</h2>
+              <p class="join-hint">填姓名和學號，再按 Google 登入，紀錄和成績就會記在你名下。</p>
+              <div class="form-grid">
+                <div class="field s-3 m-3">
+                  <label for="join-name">姓名</label>
+                  <input type="text" id="join-name" autocomplete="name" />
+                </div>
+                <div class="field s-3 m-3">
+                  <label for="join-sid">學號</label>
+                  <input type="text" id="join-sid" class="num" autocomplete="off" inputmode="numeric" />
+                </div>
+              </div>
+              <div class="login-box" id="join-login" hidden>
+                <div id="join-button"></div>
+                <span class="sync-status" id="join-msg"></span>
+              </div>
+              <div class="login-box" id="join-in" hidden>
+                <span class="sync-status" id="join-who" role="status"></span>
+                <button type="button" class="btn btn-sm" id="join-signout">登出</button>
+              </div>
+            </section>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#how">從第 1 步開始</a>
             </div>
@@ -772,7 +806,7 @@
               <div class="panel-head">
                 <div>
                   <h2 id="sync-title">回傳到課程試算表</h2>
-                  <p>填一次就會記住。沒填也能先記錄，之後再補傳。</p>
+                  <p>在首頁填過、登入過，這裡就不用再做一次。沒填也能先記錄，之後再補傳。</p>
                 </div>
                 <p class="panel-aside" id="sync-badge" role="status">尚未設定</p>
               </div>
@@ -1141,6 +1175,8 @@
     const STORAGE_KEY_REPORT = 'tku_ant_trail_report_v1';
     const STORAGE_KEY_SYNC = 'tku_ant_trail_sync_v1';
     const STORAGE_KEY_QUIZ_SENT = 'tku_ant_trail_quiz_sent_v1';
+    const STORAGE_KEY_LOGIN = 'tku_ant_trail_login_v1';           // sessionStorage: gone when the tab is closed
+    const STORAGE_KEY_LOGIN_SEEN = 'tku_ant_trail_login_seen_v1'; // this device has signed in before
 
     /**
      * Completion report (optional): how the teacher learns who finished.
@@ -1229,6 +1265,7 @@
 
       if (view === 'results') renderResults();
       if (view === 'record') enterRecordView();
+      renderSync(); // the sign-in button is drawn once the view that holds it is on screen
 
       if (anchor) {
         const card = anchor.closest('.site');
@@ -2510,7 +2547,9 @@
      */
     const GAS_URL_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
     const sync = { url: '', name: '', autoName: '', studentId: '', busy: false };
-    const auth = { credential: '', exp: 0, email: '', name: '', ready: false, failed: false, drawn: false };
+    const auth = { credential: '', exp: 0, email: '', name: '', ready: false, failed: false, drawn: {}, prompted: 0 };
+    // The home page offers sign-in whenever this copy of the page was set up with a course receiver.
+    const joinShown = () => !!GOOGLE_CLIENT_ID || !!GAS_URL_DEFAULT;
     const geo = { text: '', acc: null, state: 'idle', asked: false };
     const loginRequired = () => !!GOOGLE_CLIENT_ID;
     const loggedIn = () => !!auth.credential && Date.now() < auth.exp - 30000;
@@ -2523,6 +2562,41 @@
       sync.name = typeof saved.name === 'string' ? saved.name : '';
       sync.studentId = typeof saved.studentId === 'string' ? saved.studentId : '';
       sync.autoName = typeof saved.autoName === 'string' ? saved.autoName : '';
+      restoreLogin();
+    }
+
+    // Signing in once is enough for this tab: the credential survives a reload until it expires (about an hour).
+    function restoreLogin() {
+      if (!loginRequired()) return;
+      try {
+        const kept = JSON.parse(sessionStorage.getItem(STORAGE_KEY_LOGIN) || 'null');
+        if (kept && kept.credential && Number(kept.exp) > Date.now() + 60000) {
+          auth.credential = kept.credential; auth.exp = Number(kept.exp); auth.email = kept.email || ''; auth.name = kept.name || '';
+        }
+      } catch (e) { /* ignore */ }
+    }
+    function forgetLogin() {
+      auth.credential = ''; auth.exp = 0;
+      try { sessionStorage.removeItem(STORAGE_KEY_LOGIN); } catch (e) { /* ignore */ }
+    }
+    // Someone who has signed in on this device before is signed in again without pressing anything, when Google allows it.
+    function autoLogin() {
+      if (!auth.ready || loggedIn() || !store.get(STORAGE_KEY_LOGIN_SEEN, false) || Date.now() - auth.prompted < 60000) return;
+      auth.prompted = Date.now();
+      try { window.google.accounts.id.prompt(); } catch (e) { /* ignore */ }
+    }
+    function signOut() {
+      try { window.google.accounts.id.disableAutoSelect(); } catch (e) { /* ignore */ }
+      forgetLogin();
+      store.remove(STORAGE_KEY_LOGIN_SEEN);
+      renderSync();
+    }
+    // Name and student number can be typed on the home page or on the record page; both show the same values.
+    function setIdentity(field, value, from) {
+      sync[field] = value;
+      (field === 'name' ? ['#join-name', '#sync-name'] : ['#join-sid', '#sync-sid']).forEach(sel => { const el = $(sel); if (el !== from) el.value = value; });
+      saveSync();
+      renderRecords();
     }
     function saveSync() { store.set(STORAGE_KEY_SYNC, { url: sync.url, name: sync.name, studentId: sync.studentId, autoName: sync.autoName }); }
 
@@ -2542,7 +2616,7 @@
         body: JSON.stringify({ ...payload, name: sync.name.trim(), studentId: sync.studentId.trim(), credential: auth.credential, app: 'ant-trail' })
       });
       const data = await res.json();
-      if (data && data.code === 'login') { auth.credential = ''; auth.exp = 0; }
+      if (data && data.code === 'login') { forgetLogin(); autoLogin(); }
       if (!data || data.status !== 'ok') throw new Error((data && data.message) || '接收端沒有回覆成功');
       return data;
     }
@@ -2598,17 +2672,41 @@
       const flush = $('#sync-flush');
       flush.hidden = !pending || !!blocker;
       flush.textContent = `補傳尚未回傳的 ${pending} 筆`;
-      $('#login-field').hidden = !loginRequired();
-      if (!loginRequired()) return;
-      const signedIn = loggedIn();
+      const need = loginRequired();
+      const signedIn = need && loggedIn();
+      const who = signedIn ? `已登入：${auth.name}（${auth.email}）` : '';
+      const msg = !need ? '' : auth.failed ? '登入元件沒有載入，請確認網路後重新整理。' : auth.ready ? '' : '登入元件載入中';
+      const filled = !!sync.name.trim() && !!sync.studentId.trim();
+
+      // Record page
+      $('#login-field').hidden = !need;
       $('#login-in').hidden = !signedIn;
       $('#login-out').hidden = signedIn;
-      if (signedIn) { $('#login-who').textContent = `已登入：${auth.name}（${auth.email}）`; return; }
-      $('#login-msg').textContent = auth.failed ? '登入元件沒有載入，請確認網路後重新整理。' : auth.ready ? '' : '登入元件載入中';
-      if (auth.ready && !auth.drawn) {
-        window.google.accounts.id.renderButton($('#login-button'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'zh-TW' });
-        auth.drawn = true;
-      }
+      $('#login-who').textContent = who;
+      $('#login-msg').textContent = msg;
+
+      // Home page and the header
+      const shown = joinShown();
+      $('#join').hidden = !shown;
+      $('#join-login').hidden = !need || signedIn;
+      $('#join-in').hidden = !signedIn;
+      $('#join-who').textContent = signedIn ? (filled ? `${who}，可以開始了。` : `${who}，再填好姓名和學號就完成。`) : '';
+      $('#join-msg').textContent = msg;
+      const chip = $('#who');
+      const done = filled && (!need || signedIn);
+      chip.hidden = !shown;
+      chip.textContent = done ? (need ? '已登入' : '已填寫') : (need && !signedIn ? '登入' : '填姓名學號');
+      chip.classList.toggle('is-in', done);
+
+      if (need && !signedIn) { drawLoginButton('#login-button'); drawLoginButton('#join-button'); }
+    }
+
+    // Google draws its own button; it is drawn once per place, and only while that place is on screen.
+    function drawLoginButton(sel) {
+      const box = $(sel);
+      if (!auth.ready || auth.drawn[sel] || box.offsetParent === null) return;
+      window.google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', locale: 'zh-TW' });
+      auth.drawn[sel] = true;
     }
 
     /* ----- Google sign-in (only when GOOGLE_CLIENT_ID is set) ----- */
@@ -2619,7 +2717,7 @@
       } catch (e) { return null; }
     }
 
-    // The credential is kept in memory only; it lasts about an hour and is checked again by the receiver.
+    // The credential lasts about an hour and is checked again by the receiver every time something is sent.
     function onCredential(response) {
       const info = response && response.credential ? decodeJwt(response.credential) : null;
       if (!info) return;
@@ -2627,13 +2725,15 @@
       auth.exp = Number(info.exp) * 1000;
       auth.email = info.email || '';
       auth.name = info.name || '';
+      try { sessionStorage.setItem(STORAGE_KEY_LOGIN, JSON.stringify({ credential: auth.credential, exp: auth.exp, email: auth.email, name: auth.name })); } catch (e) { /* ignore */ }
+      store.set(STORAGE_KEY_LOGIN_SEEN, true);
       if (auth.name && (!sync.name.trim() || sync.name === sync.autoName)) {
-        sync.name = sync.autoName = auth.name;
-        $('#sync-name').value = auth.name;
-        saveSync();
+        sync.autoName = auth.name;
+        setIdentity('name', auth.name, null);
       }
       renderSync();
       flushPending(true);
+      sendQuiz(true);
     }
 
     function initLogin() {
@@ -2647,6 +2747,7 @@
           auth.ready = true;
         } catch (e) { auth.failed = true; }
         renderSync();
+        autoLogin();
       };
       tag.onerror = () => { auth.failed = true; renderSync(); };
       document.head.appendChild(tag);
@@ -2709,23 +2810,24 @@
 
     function initSync() {
       $('#sync-url').value = sync.url;
-      $('#sync-name').value = sync.name;
-      $('#sync-sid').value = sync.studentId;
+      ['#sync-name', '#join-name'].forEach(sel => { $(sel).value = sync.name; });
+      ['#sync-sid', '#join-sid'].forEach(sel => { $(sel).value = sync.studentId; });
+      $('#join').addEventListener('input', e => {
+        if (e.target.id === 'join-name') setIdentity('name', e.target.value, e.target);
+        else if (e.target.id === 'join-sid') setIdentity('studentId', e.target.value, e.target);
+      });
+      $('#join-signout').addEventListener('click', signOut);
       $('#sync').addEventListener('input', e => {
         if (e.target.id === 'sync-url') { sync.url = e.target.value.trim(); $('#err-sync-url').hidden = true; $('#sync-status').textContent = ''; }
-        else if (e.target.id === 'sync-name') sync.name = e.target.value;
-        else if (e.target.id === 'sync-sid') sync.studentId = e.target.value;
+        else if (e.target.id === 'sync-name') return setIdentity('name', e.target.value, e.target);
+        else if (e.target.id === 'sync-sid') return setIdentity('studentId', e.target.value, e.target);
         else return;
         saveSync();
         renderRecords();
       });
       $('#sync-test').addEventListener('click', testReceiver);
       $('#sync-flush').addEventListener('click', () => flushPending(false));
-      $('#login-signout').addEventListener('click', () => {
-        try { window.google.accounts.id.disableAutoSelect(); } catch (e) { /* ignore */ }
-        auth.credential = ''; auth.exp = 0;
-        renderSync();
-      });
+      $('#login-signout').addEventListener('click', signOut);
       $('#geo-refresh').addEventListener('click', requestGeo);
       renderGeo();
       renderSync();
