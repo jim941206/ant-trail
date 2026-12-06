@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>螞蟻上班中｜淡江校園螞蟻路線觀察互動教材</title>
+  <meta name="description" content="淡江大學淡水校園螞蟻路線觀察互動教材：認識三條觀察路線、練習越線計數、現場五分鐘雙向紀錄與六題測驗。" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1917'/%3E%3Cg fill='%23f6f2ea'%3E%3Cellipse cx='9.5' cy='16' rx='5' ry='3.8'/%3E%3Cellipse cx='17' cy='16' rx='3.2' ry='2.6'/%3E%3Cellipse cx='23' cy='16' rx='3' ry='2.8'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Web fonts are optional: they load without blocking the page, and system fonts are used when offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+
+  <style>
+    /* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: Furrow (deal 1/3, seed interactive-field-lesson-university-3a66·ba4bb291·2026-12-06·r0) · redesign: full
+     * hero: Settled · nav: edge-aligned · footer: index columns · imagery: the product · signature: the counting demo that opens as a field notebook card
+     * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+    /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, three tool screens each had boxed panels of equal weight; only the counter card lifts now, everything else sits on ruled paper */
+    /* Hallmark · Floor 0 FAIL · Reflex 0 (1 waived: 59) · hero-review: not run · finish-review: subagent, 8 findings, 8 resolved; left as built: the hero demo and site A share one scene, and the practice panel keeps plain keys */
+    /* Hallmark · revision 2 · the headline now states the task, the three steps run as a row at the foot of the hero, and one observation site shows at a time behind a three-way switch, its stage large and its marker notes beside it, the setup and sample finding folded; home is 3745px at 1440, was 5215px */
+    /* Hallmark · dismissed 70 · the flagged string is the is-right class on a quiz answer scored in the browser; no form on this page claims to send anything */
+    /* Hallmark · dismissed 77 · the home view holds six sections (hero, counting rules, field rules, routes, closing, footer); the router wraps each view in main > div, so the counter sees one; rechecked with the wrapper swapped out */
+    /* Hallmark · waive 59 · the ink closing band and a hairline rule separate the footer, and the paper changes there · the router wraps the home view in main > div, which hides that band from the gap measure; 65px is the real gap after a colour change */
+    /* Hallmark · dismissed F25 · under 40rem each results row restacks with a label on every figure; the cells flagged are the visually hidden header row kept for screen readers */
+    /* Hallmark · answered F4 · tangerine fills one action per screen; the second hero key is Furrow's white moulded secondary, and ink keys only start a tool (practice round, timer, quiz answer) */
+
+    /* =========================================================
+       TOKENS
+       Furrow theme tokens and the shared scale come from the Hallmark scaffold.
+       Local additions: Chinese fallbacks in the font stacks, a slightly smaller display
+       scale for Chinese glyphs, and the few extra colours this tool needs.
+       ========================================================= */
+    :root {
+      color-scheme: light;
+      --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+      --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+      --text-display: clamp(2.125rem, 3.2vw + 1rem, 3.75rem);
+      --text-section: clamp(1.75rem, 1.9vw + 1rem, 2.75rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+      --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+      --container: 1280px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+      --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+      --color-paper: oklch(96% 0.011 85); --color-paper-2: oklch(99.5% 0.005 85); --color-paper-3: oklch(92% 0.016 85);
+      --color-ink: oklch(18% 0.006 60); --color-ink-2: oklch(28% 0.008 60); --color-muted: oklch(44% 0.012 60); --color-rule: oklch(88% 0.013 85);
+      --color-accent: oklch(70% 0.19 40); --color-accent-ink: oklch(18% 0.006 60); --color-accent-soft: oklch(91% 0.05 50); --color-focus: oklch(60% 0.19 40);
+      --color-green: oklch(48% 0.11 150); --color-green-soft: oklch(92% 0.04 150);
+      --color-contour: oklch(62% 0.07 58); --color-water: oklch(60% 0.05 232); --color-hedge: oklch(50% 0.1 150);
+      --color-grid: oklch(90% 0.014 85); --color-grid-strong: oklch(85% 0.018 85); --color-sheet: oklch(99.3% 0.004 85);
+      --font-display: "Red Hat Display", "Red Hat Text", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, sans-serif;
+      --font-body: "Red Hat Text", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+      --font-outlier: "Red Hat Mono", ui-monospace, "SF Mono", Menlo, "Noto Sans TC", "PingFang TC", monospace;
+      --radius-card: 10px; --radius-entry: 14px; --radius-pill: 6px; --rule-hair: 1px;
+      --shadow-card: 0 1px 2px oklch(18% 0.006 60 / 0.08), 0 14px 28px -16px oklch(18% 0.006 60 / 0.28);
+      --shadow-lift: 0 1px 1px oklch(18% 0.006 60 / 0.1), 0 2px 4px -1px oklch(18% 0.006 60 / 0.1), 0 24px 44px -20px oklch(18% 0.006 60 / 0.42);
+      --tracking-display: -0.02em; --display-weight: 600;
+
+      /* Local additions */
+      --header-h: 64px;
+      --color-field: oklch(70% 0.19 40); /* Furrow's tangerine field band, used once for the five field rules */
+      --color-on-fill: oklch(99.5% 0.005 85);
+      --color-accent-hover: oklch(66% 0.19 40);
+      --color-accent-edge: oklch(56% 0.16 40);
+      --color-green-hover: oklch(43% 0.11 150);
+      --color-green-edge: oklch(38% 0.09 150);
+      --color-error-soft: oklch(93% 0.035 27);
+      --color-error-wash: oklch(97.5% 0.012 27);
+      --color-error-on-ink: oklch(82% 0.1 27);
+      --color-green-on-ink: oklch(84% 0.1 150);
+      --shadow-key: inset 0 1px 0 oklch(99.3% 0.004 85), 0 1px 1px oklch(88% 0.013 85);
+      --shadow-key-fill: inset 0 1px 0 oklch(99.3% 0.004 85 / 0.32), inset 0 -1px 0 oklch(18% 0.006 60 / 0.1);
+      --shadow-pin: 0 0 0 2px oklch(99.5% 0.005 85), 0 2px 6px oklch(18% 0.006 60 / 0.35);
+      --shadow-toast: 0 12px 28px -12px oklch(18% 0.006 60 / 0.5);
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--header-h) + var(--space-md)); }
+    body { margin: 0; padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom)); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.65; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+    ::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+    :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.2; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.3; }
+    h4 { margin: 0; font: 600 var(--text-md)/1.45 var(--font-body); }
+    strong, b { font-weight: 600; }
+    .lead { font-size: var(--text-lead); line-height: 1.6; max-width: 52ch; }
+    p { margin: 0; text-wrap: pretty; }
+    p:not([class]) { max-width: 65ch; }
+    ol, ul { margin: 0; padding: 0; list-style: none; }
+    figure, fieldset, dl, dd { margin: 0; }
+    img, video { max-width: 100%; height: auto; display: block; }
+    svg { display: block; }
+    [hidden] { display: none !important; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+    .num, .figure, td.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+    .visually-hidden, .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .icon { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sprite { position: absolute; width: 0; height: 0; }
+    .noscript { padding: var(--space-md); }
+
+    .skip-link { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+    .skip-link:focus-visible { top: var(--space-md); }
+
+    /* ---------- Controls: moulded keys, chips, notices ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); box-shadow: var(--shadow-key); font: 500 var(--text-md)/1.2 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary, .key-2 { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent-edge); box-shadow: var(--shadow-key-fill); }
+    .key-1 { background: var(--color-green); color: var(--color-on-fill); border-color: var(--color-green-edge); box-shadow: var(--shadow-key-fill); }
+    .btn-ink { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); box-shadow: none; }
+    .btn.is-armed { background: var(--color-error); color: var(--color-on-fill); border-color: var(--color-error); box-shadow: none; }
+    .btn-sm { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+    .btn-block { width: 100%; }
+    @media (hover: hover) {
+      .btn:hover { background: var(--color-sheet); border-color: var(--color-muted); }
+      .btn-primary:hover, .key-2:hover { background: var(--color-accent-hover); border-color: var(--color-accent-edge); }
+      .key-1:hover { background: var(--color-green-hover); border-color: var(--color-green-edge); }
+      .btn-ink:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+      .btn.is-armed:hover { background: var(--color-error); border-color: var(--color-error); }
+    }
+
+    .chip { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); color: var(--color-ink); font-size: var(--text-xs); font-weight: 500; line-height: 1.5; white-space: nowrap; }
+    .chip-ok { background: var(--color-green-soft); }
+    .chip-na { background: var(--color-error-soft); }
+    .chip-sample { margin-right: var(--space-xs); background: var(--color-accent-soft); }
+
+    .notice { max-width: 72ch; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); font-size: var(--text-sm); line-height: 1.6; }
+    .notice-amber { background: var(--color-accent-soft); border-color: var(--color-accent-edge); }
+    .notice-forest { background: var(--color-green-soft); border-color: var(--color-green); }
+    .notice-danger { background: var(--color-error-soft); border-color: var(--color-error); }
+
+    .text-link { font-weight: 500; }
+    .empty { padding: var(--space-lg) var(--space-md); border: var(--rule-hair) dashed var(--color-muted); border-radius: var(--radius-card); color: var(--color-muted); font-size: var(--text-sm); }
+    .ruled { border-top: var(--rule-hair) solid var(--color-ink); }
+    .ruled > * { border-bottom: var(--rule-hair) solid var(--color-rule); }
+    .sw { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 2px; }
+    .sw-1 { background: var(--color-green); }
+    .sw-2 { background: var(--color-accent); }
+    .sw-na { border: var(--rule-hair) dashed var(--color-error); background: var(--color-error-soft); }
+
+    /* A ring that fades: used when a link jumps to a block or the counter fills the form. */
+    .flash { position: relative; }
+    .flash::after { content: ""; position: absolute; inset: calc(-1 * var(--space-2xs)); border: 2px solid var(--color-focus); border-radius: var(--radius-pill); pointer-events: none; animation: flash 1.8s var(--ease-out) both; }
+    @keyframes flash { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Progress tracks grow with a transform, never with width. */
+    .practice-track, .timer-track, .score-track { height: 6px; border-radius: 3px; background: var(--color-paper-3); overflow: hidden; }
+    .practice-fill, .timer-fill, .score-fill { height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: left center; }
+    .score-fill { transition: transform var(--dur-long) var(--ease-out); }
+
+    /* The notebook card: the one surface that lifts. */
+    .entry { border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-lift); overflow: hidden; }
+    .entry-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-md); min-height: 56px; padding: var(--space-2xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+    .entry-head h2, .entry-kind { max-width: none; font: 500 var(--text-md)/1.3 var(--font-body); letter-spacing: 0; }
+    .entry-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-ink); background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px, var(--color-paper-2); }
+    .cell { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); align-content: start; min-width: 0; padding: var(--space-md); }
+    .cell + .cell { border-left: var(--rule-hair) solid var(--color-ink); }
+    .cell-label { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); font-weight: 500; line-height: 1.4; }
+    .cell-num { display: block; font: 600 var(--text-3xl)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+    .cell-unit { font-size: var(--text-xs); color: var(--color-muted); }
+    .entry-foot { padding: var(--space-sm) var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+
+    /* ---------- Site header and navigation ---------- */
+    .site-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: var(--header-h); }
+    .brand { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; color: var(--color-ink); text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); }
+    .brand-mark svg { width: 26px; height: 26px; }
+    .brand-name { display: block; font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+    .brand-sub { display: block; font-size: var(--text-xs); line-height: 1.3; color: var(--color-muted); }
+    .top-nav { display: none; gap: var(--space-2xs); }
+    .top-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border-radius: var(--radius-pill); color: var(--color-ink-2); font-weight: 500; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+    .top-nav a[aria-current="page"] { background: var(--color-ink); color: var(--color-paper); }
+    @media (hover: hover) { .top-nav a:not([aria-current="page"]):hover { background: var(--color-paper-3); } }
+
+    .tab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: env(safe-area-inset-bottom); background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule); }
+    .tab-bar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3xs); min-height: 60px; padding: var(--space-xs) var(--space-2xs); color: var(--color-muted); font-size: var(--text-xs); font-weight: 500; line-height: 1.3; text-decoration: none; }
+    .tab-bar a .icon { width: 22px; height: 22px; }
+    .tab-bar a[aria-current="page"] { color: var(--color-ink); }
+    .tab-bar a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; background: var(--color-accent); }
+    .tab-bar a:focus-visible { outline-offset: -4px; }
+
+    @media (min-width: 48rem) {
+      body { padding-bottom: 0; }
+      .top-nav { display: flex; }
+      .tab-bar { display: none; }
+    }
+
+    /* ---------- Page scaffolding ---------- */
+    .section { padding-block: var(--section-gap-s); }
+    .section-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
+    .section-head p { color: var(--color-ink-2); }
+    .page-head { display: grid; gap: var(--space-sm); padding-block: var(--space-xl) var(--space-lg); }
+    .page-head h1 { max-width: none; font-size: var(--text-2xl); }
+    .page-head .lead { max-width: 64ch; font-size: var(--text-md); line-height: 1.65; color: var(--color-ink-2); }
+    .panel { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); margin-bottom: var(--space-lg); }
+    .panel-head h2, .limits h2, .scoreboard h2 { max-width: none; font-size: var(--text-xl); }
+    .panel-head p { font-size: var(--text-sm); color: var(--color-muted); }
+    .stack { display: grid; gap: var(--space-2xl); min-width: 0; }
+    .stack > *, .record-grid > *, .quiz-grid > * { min-width: 0; }
+    .view-app { padding-bottom: var(--space-2xl); }
+
+    /* ---------- Home: hero with the counting demo ---------- */
+    .hero { display: grid; align-items: center; padding-block: var(--space-xl) var(--space-2xl); }
+    .intro-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; }
+    .intro-copy, .hero-demo { min-width: 0; }
+    .steps { min-width: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+    .steps li { display: grid; grid-template-columns: var(--space-lg) minmax(0, 1fr); column-gap: var(--space-sm); padding-block: var(--space-2xs) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+    .step-num { grid-row: span 2; font: 600 var(--text-lg)/44px var(--font-display); font-variant-numeric: tabular-nums; }
+    .steps a, .step-links { font: 600 var(--text-lg)/1.3 var(--font-display); letter-spacing: var(--tracking-display); }
+    .steps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); }
+    .steps li > a, .step-links { justify-self: start; }
+    .steps p { font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+    @media (hover: hover) { .steps a:hover { color: var(--color-focus); } }
+    .hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); text-wrap: balance; }
+    .hero .lead strong { color: var(--color-ink); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+    .hero-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+    .stage-frame { position: relative; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-3); line-height: 0; }
+    .stage-frame canvas { display: block; width: 100%; aspect-ratio: 5 / 3; max-height: 420px; }
+    .entry .stage-frame { border: 0; border-radius: 0; }
+    @media (min-width: 60rem) {
+      .hero { min-height: calc(100svh - var(--header-h)); padding-block: var(--space-2xl); }
+      .intro-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .intro-copy { grid-column: 1 / span 6; grid-row: 1; }
+      .hero-demo { grid-column: 7 / span 6; grid-row: 1; }
+      .hero-demo .stage-frame canvas { aspect-ratio: auto; height: clamp(220px, 34svh, 440px); max-height: none; }
+      .steps { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); border-top: 0; }
+      .steps li { align-content: start; padding-block: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-ink); border-bottom: 0; }
+    }
+
+    /* ---------- Home: counting rules and the five field rules ---------- */
+    .split { display: grid; gap: var(--space-lg) var(--gap-columns); }
+    .count-rules li { max-width: 46em; padding-block: var(--space-md); font-size: var(--text-lg); line-height: 1.6; color: var(--color-ink-2); }
+    .count-rules strong { color: var(--color-ink); }
+    .how-body { display: grid; gap: var(--space-xl); min-width: 0; }
+    .name-note { display: grid; gap: var(--space-xs); max-width: 46em; }
+    .name-note h3 { font-size: var(--text-lg); }
+    .name-note .pc { margin-right: -0.4em; }
+    .name-note p { color: var(--color-ink-2); }
+    .name-note strong { color: var(--color-ink); }
+    @media (min-width: 60rem) {
+      .split { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+      .split > :first-child { grid-column: 1 / span 4; }
+      .split > :last-child { grid-column: 6 / span 7; }
+    }
+
+    .rules-band { background: var(--color-field); color: var(--color-accent-ink); }
+    .band-inner { padding-block: var(--space-3xl); }
+    .rules-band .section-head p { color: var(--color-accent-ink); }
+    .rules { border-top: var(--rule-hair) solid var(--color-ink); }
+    .rules li { display: grid; grid-template-columns: var(--space-lg) minmax(0, 1fr); gap: 0 var(--space-xs); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-ink); }
+    .rule-num { grid-row: span 2; font: 500 var(--text-sm)/2 var(--font-outlier); font-variant-numeric: tabular-nums; }
+    .rules strong { font: 600 var(--text-title)/1.3 var(--font-display); letter-spacing: var(--tracking-display); }
+    .rule-how { font-size: var(--text-sm); line-height: 1.5; }
+    @media (min-width: 60rem) {
+      .rules { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .rules li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); align-content: start; padding: var(--space-md) var(--space-md) 0; border-bottom: 0; border-left: var(--rule-hair) solid var(--color-ink); }
+      .rules li:first-child { padding-left: 0; border-left: 0; }
+      .rule-num { grid-row: auto; line-height: 1.4; }
+    }
+
+    /* ---------- Home: observation sites ---------- */
+    .site-tabs { margin-bottom: var(--space-xl); }
+    .sites { display: grid; }
+    .site { display: grid; gap: var(--space-md); min-width: 0; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+    .site-more { border-block: var(--rule-hair) solid var(--color-rule); }
+    .site-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 48px; font-size: var(--text-sm); font-weight: 500; cursor: pointer; list-style: none; }
+    .site-more summary::-webkit-details-marker { display: none; }
+    .site-more summary .icon { transition: transform var(--dur-short) var(--ease-out); }
+    .site-more[open] summary .icon { transform: rotate(180deg); }
+    .site-more .site-notes { padding-block: var(--space-sm) var(--space-lg); }
+    .site .stage-frame canvas { max-height: 480px; }
+    .site-side { display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
+    .site-side h4 { margin-bottom: var(--space-2xs); }
+    .site-head { display: flex; align-items: baseline; gap: var(--space-md); }
+    .site-title { flex: 1; min-width: 0; }
+    .site-title p { font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+    .site-body { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: start; }
+    @media (min-width: 60rem) {
+      .site-body { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .stage { grid-column: 1 / span 8; }
+      .site-side { grid-column: 9 / span 4; }
+    }
+    .stage, .site-notes { min-width: 0; }
+    .pin { position: absolute; transform: translate(-50%, -50%); isolation: isolate; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-outlier); cursor: pointer; }
+    .pin::before { content: ""; position: absolute; inset: var(--space-xs); z-index: -1; border-radius: 50%; background: var(--color-ink); box-shadow: var(--shadow-pin); transition: background-color var(--dur-short) var(--ease-out); }
+    @media (hover: hover) { .pin:hover { color: var(--color-accent-ink); } .pin:hover::before { background: var(--color-accent); } }
+    .stage-frame.is-practising .pin { display: none; }
+    .dirs { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.5; }
+    .dir { display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .site-notes { display: grid; gap: var(--space-lg); align-content: start; }
+    .site-notes h4 { margin-bottom: var(--space-2xs); }
+    .site-notes p { color: var(--color-ink-2); }
+    .site-notes .limit { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+    .pin-list { margin-top: var(--space-xs); }
+    .pin-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); }
+    .pin-num { display: grid; place-items: center; width: 24px; height: 24px; margin-top: var(--space-3xs); border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font: 500 var(--text-xs)/1 var(--font-outlier); font-variant-numeric: tabular-nums; }
+    .pin-list strong { display: block; font-weight: 500; line-height: 1.45; color: var(--color-ink); }
+    .pin-list p { font-size: var(--text-sm); line-height: 1.6; color: var(--color-muted); }
+
+    /* Practice round under each stage */
+    .practice { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+    .practice-intro { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+    .practice-intro p { flex: 1 1 100%; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+    .practice-prompt { font-size: var(--text-sm); font-weight: 500; }
+    .tally-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+    .tally { display: grid; gap: var(--space-2xs); }
+    .tally-plus { min-height: 52px; justify-content: space-between; padding: 0 var(--space-md); }
+    .tally-plus > span { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+    .tally-plus output { min-width: 2ch; font: 500 var(--text-lg)/1 var(--font-outlier); font-variant-numeric: tabular-nums; text-align: right; }
+    .practice-result { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+    .practice-result:focus { outline: none; }
+    .score-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .score-table th, .score-table td { padding: var(--space-xs); text-align: right; border-bottom: var(--rule-hair) solid var(--color-rule); }
+    .score-table th { font-weight: 500; color: var(--color-muted); border-bottom-color: var(--color-ink); }
+    .score-table th:first-child, .score-table td:first-child { padding-left: 0; text-align: left; }
+    .score-table td:first-child { display: flex; align-items: center; gap: var(--space-2xs); }
+    .score-table td.is-off { color: var(--color-error); font-weight: 600; }
+    .tips { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); line-height: 1.6; color: var(--color-ink-2); }
+    .tips li { padding-left: var(--space-md); text-indent: calc(-1 * var(--space-md)); }
+    .tips li::before { content: "\FF0B"; display: inline-block; width: var(--space-md); text-indent: 0; color: var(--color-muted); }
+    .practice-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+    /* ---------- Record page ---------- */
+    .record-grid { display: grid; gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+    @media (min-width: 60rem) {
+      .record-grid { grid-template-columns: 400px minmax(0, 1fr); }
+      .timer-panel { position: sticky; top: calc(var(--header-h) + var(--space-md)); }
+    }
+    .switch { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: var(--text-sm); cursor: pointer; }
+    .switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--color-accent); }
+    .timer-body { display: grid; gap: var(--space-md); padding: var(--space-md); }
+    .timer-read { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+    .timer-digits { font: 600 4rem/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-display); }
+    .timer-digits.is-done { color: var(--color-green); }
+    .timer-status { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .timer-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); }
+    .counter { gap: var(--space-xs); }
+    .counter-label { font-size: var(--text-sm); font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    .counter-label .sw { margin-right: var(--space-xs); }
+    .counter-def { display: block; min-height: 2.8em; font-size: var(--text-xs); font-weight: 400; line-height: 1.4; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .counter-def .keep { display: inline-block; }
+    .counter-num { display: block; font: 600 3rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+    .counter-btns { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2xs); }
+    .counter-plus { min-height: 52px; font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+    .counter-minus { min-width: 44px; min-height: 52px; padding: 0 var(--space-sm); }
+    .timer-foot { display: grid; gap: var(--space-sm); padding: var(--space-md); border-top: var(--rule-hair) solid var(--color-ink); }
+    .timer-hint { font-size: var(--text-xs); line-height: 1.6; color: var(--color-muted); }
+
+    .panel-aside { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .form-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
+    .field { grid-column: span 6; position: relative; display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
+    .field.s-3 { grid-column: span 3; }
+    @media (min-width: 30rem) { .field.s-2 { grid-column: span 2; } }
+    @media (min-width: 40rem) { .field.m-3 { grid-column: span 3; } .field.m-2 { grid-column: span 2; } }
+    .field > label { position: absolute; left: var(--space-md); right: var(--space-md); top: var(--space-xs); z-index: var(--z-base); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); font-weight: 500; line-height: 1.2; color: var(--color-muted); pointer-events: none; }
+    .req { color: var(--color-error); }
+    .field input, .field select, .field textarea { width: 100%; min-width: 0; min-height: 52px; padding: var(--space-lg) var(--space-md) var(--space-2xs); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-md); line-height: 1.4; outline: 2px solid transparent; outline-offset: -3px; }
+    .field textarea { min-height: 7rem; resize: vertical; }
+    .field select { -webkit-appearance: none; appearance: none; padding-right: var(--space-xl); text-overflow: ellipsis; }
+    .field:has(> select)::after { content: ""; position: absolute; right: var(--space-md); top: 20px; width: 8px; height: 8px; border-right: 2px solid var(--color-ink-2); border-bottom: 2px solid var(--color-ink-2); transform: rotate(45deg); pointer-events: none; }
+    .field input.num, .count-field input { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); border-color: var(--color-ink-2); }
+    .field input[readonly] { background: var(--color-paper-3); color: var(--color-ink-2); }
+    .field input:disabled { background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; }
+    .field [aria-invalid="true"] { border-color: var(--color-error); background: var(--color-error-wash); }
+    @media (hover: hover) { .field input:not([readonly]):not(:disabled):hover, .field select:hover, .field textarea:hover { background: var(--color-sheet); } }
+    .field-hint { font-size: var(--text-xs); line-height: 1.5; color: var(--color-muted); }
+    .field-error { font-size: var(--text-sm); font-weight: 500; line-height: 1.5; color: var(--color-error); }
+    .field-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+    .form-actions .btn-primary { flex: 1; min-width: 12em; min-height: 52px; }
+
+    .record { display: grid; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+    .record-main { display: grid; gap: var(--space-xs); min-width: 0; }
+    .record-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-sm); }
+    .record-point { font-weight: 600; }
+    .record-when { font-size: var(--text-sm); }
+    .figs { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+    .figs div { display: flex; align-items: baseline; gap: var(--space-xs); }
+    .figs dt { font-size: var(--text-sm); color: var(--color-muted); }
+    .figs dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .record-meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--text-xs); line-height: 1.5; overflow-wrap: anywhere; }
+    .record-meta div { display: flex; gap: var(--space-xs); min-width: 0; }
+    .record-meta dt { flex: none; color: var(--color-muted); }
+    .record-actions { display: flex; gap: var(--space-xs); }
+    @media (min-width: 45rem) { .record { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } }
+
+    /* ---------- Results page ---------- */
+    .dataset-bar { display: grid; gap: var(--space-sm); justify-items: start; margin-bottom: var(--space-xl); }
+    .segmented { display: inline-flex; border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+    .segmented label { position: relative; cursor: pointer; }
+    .segmented label + label { border-left: var(--rule-hair) solid var(--color-muted); }
+    .segmented input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .segmented span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+    .segmented input:checked + span { background: var(--color-accent); color: var(--color-accent-ink); }
+    .segmented label:first-child span { border-radius: 5px 0 0 5px; }
+    .segmented label:last-child span { border-radius: 0 5px 5px 0; }
+    .segmented label:has(input:focus-visible) { z-index: var(--z-base); border-radius: var(--radius-pill); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .segmented input:disabled + span { background: var(--color-paper-3); color: var(--color-muted); cursor: not-allowed; }
+    .legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); }
+    .legend li { display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .chart-scroll { overflow-x: auto; }
+    .chart-scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .chart-hint { margin-top: var(--space-xs); font-size: var(--text-xs); line-height: 1.5; color: var(--color-muted); }
+    .chart .grid, .chart .axis { stroke: var(--color-rule); stroke-width: 1; }
+    .chart .tick { font: 400 var(--text-xs) var(--font-outlier); fill: var(--color-muted); }
+    .chart .d1 { fill: var(--color-green); }
+    .chart .d2 { fill: var(--color-accent); }
+    .chart .seam { stroke: var(--color-paper); stroke-width: 2; }
+    .chart .in { font: 500 var(--text-xs) var(--font-outlier); }
+    .chart .in1 { fill: var(--color-on-fill); }
+    .chart .in2 { fill: var(--color-accent-ink); }
+    .chart .val { font: 500 var(--text-xs) var(--font-outlier); fill: var(--color-ink); }
+    .chart .zero { stroke: var(--color-ink); stroke-width: 2; }
+    .chart .na-box { fill: var(--color-error-soft); stroke: var(--color-error); stroke-width: 1; stroke-dasharray: 4 3; }
+    .chart .na-text, .chart .xl { font: 500 var(--text-xs) var(--font-body); fill: var(--color-ink); }
+    .chart .xs { font: 400 var(--text-xs) var(--font-outlier); fill: var(--color-muted); }
+    .chart .gl { font: 500 var(--text-sm) var(--font-body); fill: var(--color-ink); }
+    .chart .gline { stroke: var(--color-ink); stroke-width: 1; }
+    .summary-line { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+
+    .table-scroll { overflow-x: auto; border: var(--rule-hair) solid var(--color-rule); border-radius: 3px; background: var(--color-sheet); box-shadow: var(--shadow-card); }
+    .table-scroll:focus-visible { outline-offset: 4px; }
+    .data-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: var(--text-sm); line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .data-table th, .data-table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; border-bottom: var(--rule-hair) solid var(--color-rule); }
+    .data-table thead th { border-bottom-color: var(--color-ink); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .data-table small { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--color-muted); }
+    .data-table tbody tr:last-child td, .data-table tbody tr:last-child th { border-bottom: 0; }
+    .data-table tbody th { font-weight: 500; white-space: nowrap; }
+    .data-table td.n { font-family: var(--font-outlier); text-align: right; white-space: nowrap; }
+    .data-table thead th.n { text-align: right; }
+    .data-table tr.is-missing { background: var(--color-error-wash); }
+    .data-table tr.is-missing th { background: var(--color-error-wash); }
+    @media (max-width: 40rem) {
+      .data-table { min-width: 0; }
+      .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .data-table tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs) var(--space-sm); padding: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+      .data-table tbody tr:last-child { border-bottom: 0; }
+      .data-table tbody th, .data-table tbody td { padding: 0; border: 0; }
+      .data-table tbody th, .data-table tbody td:last-child { grid-column: 1 / -1; }
+      .data-table td.n { text-align: left; white-space: normal; }
+      .data-table td.n::before { content: attr(data-label); display: block; font: 400 var(--text-xs)/1.4 var(--font-body); color: var(--color-muted); }
+    }
+    .data-table .note { display: block; max-width: 40em; margin-top: var(--space-2xs); color: var(--color-ink-2); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+    .limits { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+    .limits ol { display: grid; gap: var(--space-lg) var(--gap-columns); margin-top: var(--space-lg); counter-reset: lim; }
+    .limits li { display: grid; gap: var(--space-2xs); align-content: start; counter-increment: lim; }
+    .limits li::before { content: counter(lim); font: 500 var(--text-sm)/1.4 var(--font-outlier); color: var(--color-muted); }
+    .limits strong { display: block; line-height: 1.45; }
+    .limits p { color: var(--color-ink-2); }
+    @media (min-width: 60rem) { .limits ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    /* ---------- Quiz page ---------- */
+    .quiz-grid { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: start; }
+    @media (min-width: 60rem) {
+      .quiz-grid { grid-template-columns: 280px minmax(0, 1fr); }
+      .scoreboard { position: sticky; top: calc(var(--header-h) + var(--space-md)); }
+    }
+    .scoreboard { display: grid; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+    .score-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+    .score-row b { font: 600 var(--text-lg)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+    .q-list { display: grid; gap: var(--space-xl); }
+    .q { display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+    .q fieldset { min-width: 0; padding: 0; border: 0; }
+    .q-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); }
+    .q-head h3 { font-variant-numeric: tabular-nums; }
+    .q-state { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .q legend { padding: 0; font-size: var(--text-md); line-height: 1.65; }
+    .opts { display: grid; gap: var(--space-xs); margin-top: var(--space-md); }
+    .opt { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-sm); align-items: start; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-paper-2); line-height: 1.55; cursor: pointer; }
+    .opt input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+    .opt-letter { display: grid; place-items: center; width: 28px; height: 28px; border: var(--rule-hair) solid var(--color-muted); border-radius: 50%; font: 500 var(--text-sm)/1 var(--font-outlier); }
+    .opt:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .opt.is-picked { border-color: var(--color-ink); background: var(--color-accent-soft); }
+    .opt.is-picked .opt-letter { border-color: var(--color-accent-edge); background: var(--color-accent); color: var(--color-accent-ink); }
+    fieldset:disabled .opt { cursor: default; }
+    fieldset:disabled .opt:not(.is-answer):not(.is-mistake) { border-color: var(--color-rule); background: var(--color-paper-3); color: var(--color-muted); cursor: not-allowed; }
+    .opt.is-answer { border-color: var(--color-green); background: var(--color-green-soft); font-weight: 500; }
+    .opt.is-answer .opt-letter { border-color: var(--color-green); background: var(--color-green); color: var(--color-on-fill); }
+    .opt.is-mistake { border-color: var(--color-error); background: var(--color-error-soft); }
+    .opt.is-mistake .opt-letter { border-color: var(--color-error); background: var(--color-error); color: var(--color-on-fill); }
+    .opt-tag { display: inline-flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
+    @media (hover: hover) { fieldset:not(:disabled) .opt:not(.is-picked):hover { background: var(--color-sheet); border-color: var(--color-ink-2); } }
+    .q-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+    .q-feedback { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+    .q-feedback:focus { outline: none; }
+    .q-verdict { display: flex; align-items: center; gap: var(--space-xs); font-weight: 600; }
+    .quiz-summary { margin-top: var(--space-2xl); }
+    .quiz-summary:focus { outline: none; }
+    .summary-body { display: grid; gap: var(--space-md); padding: var(--space-lg) var(--space-md); }
+    .summary-score { font-size: var(--text-lg); font-weight: 500; }
+    .summary-score b { font: 600 var(--text-3xl)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-display); }
+    .summary-body ul { display: grid; gap: var(--space-2xs); font-variant-numeric: tabular-nums; }
+    .report { display: grid; gap: var(--space-sm); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+    .report h3 { font-size: var(--text-lg); }
+    .report p { max-width: 60ch; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+    .report .report-note { font-size: var(--text-sm); color: var(--color-muted); }
+
+    /* ---------- Closing step, footer and toast ---------- */
+    .closing { background: var(--color-ink); color: var(--color-paper); }
+    .closing-inner { display: grid; gap: var(--space-lg) var(--gap-columns); align-items: end; padding-block: var(--space-3xl); }
+    .closing h2 { max-width: 14em; }
+    .closing .hero-actions { margin-top: var(--space-lg); }
+    @media (min-width: 60rem) {
+      .closing-inner { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .closing h2 { grid-column: 1 / span 7; }
+      .closing-next { grid-column: 8 / span 5; }
+    }
+    .site-footer { padding-block: var(--space-2xl); font-size: var(--text-sm); color: var(--color-ink-2); }
+    .view-app + .site-footer, .site-footer { border-top: var(--rule-hair) solid var(--color-rule); }
+    .footer-inner { display: grid; gap: var(--space-xl) var(--gap-columns); }
+    .footer-about { display: grid; gap: var(--space-xs); align-content: start; }
+    .footer-brand { font: 600 var(--text-xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+    .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+    .footer-nav h2 { max-width: none; margin-bottom: var(--space-xs); font: 500 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+    .footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (min-width: 60rem) {
+      .footer-inner { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .footer-about { grid-column: 1 / span 6; }
+      .footer-nav { grid-column: 8 / span 5; }
+    }
+
+    .toast { position: fixed; left: 50%; bottom: calc(var(--space-2xl) + var(--space-md) + env(safe-area-inset-bottom)); z-index: var(--z-toast); width: min(440px, calc(100% - var(--space-xl))); transform: translate(-50%, 12px); display: flex; align-items: flex-start; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: 500; line-height: 1.5; box-shadow: var(--shadow-toast); opacity: 0; pointer-events: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+    .toast.is-open { opacity: 1; transform: translate(-50%, 0); }
+    .toast .icon { margin-top: var(--space-3xs); color: var(--color-accent); }
+    .toast.is-error .icon { color: var(--color-error-on-ink); }
+    .toast.is-success .icon { color: var(--color-green-on-ink); }
+    @media (min-width: 48rem) { .toast { bottom: var(--space-lg); } }
+
+    @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+    @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } .band-inner { padding-block: var(--space-2xl); } .sites { gap: var(--space-2xl); } .closing-inner { padding-block: var(--space-2xl); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      [data-loop-toggle] { display: none; }
+    }
+    @media print {
+      .site-header, .tab-bar, .toast, .site-footer, .hero-actions, .site-tabs, [data-loop-toggle] { display: none !important; }
+      body { padding: 0; background: var(--color-sheet); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- Inline icon sprite: no icon font or CDN needed -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-ant" viewBox="0 0 32 32">
+      <g fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <ellipse cx="9" cy="16" rx="5.4" ry="4.1" stroke="none" />
+        <ellipse cx="17" cy="16" rx="3.4" ry="2.8" stroke="none" />
+        <ellipse cx="23.4" cy="16" rx="3.2" ry="3" stroke="none" />
+        <path fill="none" d="M14.8 14.2 12.4 9M17 13.4V8.2M19.2 14.2 21.6 9M14.8 17.8 12.4 23M17 18.6v5.2M19.2 17.8l2.4 5.2M25.6 14l3-3.4M25.6 18l3 3.4" />
+      </g>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M10 21v-6h4v6" /></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10" /><path d="M18 20V4" /><path d="M6 20v-4" /></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z" /></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M7 3v5h8" /><path d="M7 21v-7h10v7" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-ant" /></svg></span>
+        <span>
+          <span class="brand-name">螞蟻上班中</span>
+          <span class="brand-sub">淡江校園螞蟻路線觀察互動教材</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="主選單">
+        <a href="#home" data-nav="home">首頁</a>
+        <a href="#record" data-nav="record">現場紀錄</a>
+        <a href="#results" data-nav="results">調查結果</a>
+        <a href="#quiz" data-nav="quiz">六題測驗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- =========================================================
+         PAGE 1: HOME (intro, counting rules, friendly rules, three observation sites)
+         ========================================================= -->
+    <div class="view" id="view-home" data-view="home">
+      <section class="hero">
+        <div class="container intro-grid">
+          <div class="intro-copy">
+            <h1>5 分鐘，數一數有幾隻螞蟻越線</h1>
+            <p class="lead">淡江校園的螞蟻路線觀察活動：在三個觀察點各設一條假想的線，數 5 分鐘內雙向通過的螞蟻。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#how">從第 1 步開始</a>
+            </div>
+            <p class="hero-note">淡水校園實察版，建議體驗時間 15 分鐘。</p>
+          </div>
+
+          <!-- The whole activity in three steps; each title is a link to where that step happens. -->
+          <ol class="steps" aria-label="活動的三個步驟">
+            <li><span class="step-num" aria-hidden="true">1</span><a href="#how">學怎麼數</a><p>看規則和示範，再練習一輪，大約 30 秒。</p></li>
+            <li><span class="step-num" aria-hidden="true">2</span><a href="#record">到現場記一場</a><p>計時 5 分鐘，把兩個方向的隻次填進紀錄表。</p></li>
+            <li><span class="step-num" aria-hidden="true">3</span><span class="step-links"><a href="#results">看結果</a>、<a href="#quiz">做測驗</a></span><p>比較三個觀察點，再用六題檢查自己。</p></li>
+          </ol>
+
+          <!-- The counting rule shown working: a looping demo that keeps its own tally. -->
+          <figure class="entry hero-demo" aria-labelledby="demo-title">
+            <div class="entry-head">
+              <p class="entry-kind" id="demo-title">越線計數示範</p>
+              <button type="button" class="btn btn-sm" id="demo-toggle" data-loop-toggle>暫停動畫</button>
+            </div>
+            <div class="stage-frame">
+              <canvas id="canvas-hero" role="img" aria-label="示範動畫：螞蟻走過畫面中央的紅色假想觀察線，兩個方向的計數跟著增加。"></canvas>
+            </div>
+            <div class="entry-cells">
+              <div class="cell">
+                <p class="cell-label"><span class="sw sw-1" aria-hidden="true"></span>方向一，左到右</p>
+                <output class="cell-num" id="demo-d1" aria-label="示範的方向一隻次">0</output>
+                <span class="cell-unit">隻次</span>
+              </div>
+              <div class="cell">
+                <p class="cell-label"><span class="sw sw-2" aria-hidden="true"></span>方向二，右到左</p>
+                <output class="cell-num" id="demo-d2" aria-label="示範的方向二隻次">0</output>
+                <span class="cell-unit">隻次</span>
+              </div>
+            </div>
+            <figcaption class="entry-foot">示範動畫，不是實測資料。身體中段越過紅線，對應方向才加 1。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="container section split" id="how" aria-labelledby="core-title">
+        <h2 id="core-title">核心計數規則</h2>
+        <div class="how-body">
+          <ul class="count-rules ruled">
+            <li>以固定地標設定紅色<strong>「假想觀察線」</strong>（現場不畫線、不放障礙物）。</li>
+            <li>螞蟻<strong>身體中段（胸部）越過觀察線</strong>才計為 1 隻次，依方向一、方向二分開記錄。</li>
+            <li>同一隻螞蟻折返再越線<strong>仍須計入</strong>（因此「隻次」≠「不同螞蟻隻數」）。</li>
+            <li>停在線上不動或沿線走動未越線者<strong>不計入</strong>。</li>
+          </ul>
+          <div class="name-note">
+            <h3>為什麼叫「螞蟻上班中<span class="pc">」</span>？</h3>
+            <p>「上班中」是我們為淡江校園蟻路觀察設計的趣味主題名稱。在實際生態紀錄中，我們<strong>不把螞蟻的移動方向直接推論為「上班、下班、找食物或回巢」</strong>，也不假設三條路線屬於不同蟻群。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rules-band" id="rules" aria-labelledby="rules-title">
+        <div class="container band-inner">
+          <div class="section-head">
+            <h2 id="rules-title">友善觀察五大守則</h2>
+            <p>無痕校園調查：只看、只拍、只記錄。</p>
+          </div>
+          <ol class="rules">
+            <li><span class="rule-num" aria-hidden="true">1</span><strong>不餵食</strong><span class="rule-how">不投糖水餅乾</span></li>
+            <li><span class="rule-num" aria-hidden="true">2</span><strong>不捕捉</strong><span class="rule-how">不採集帶離現場</span></li>
+            <li><span class="rule-num" aria-hidden="true">3</span><strong>不挖巢翻石</strong><span class="rule-how">保持微棲地原貌</span></li>
+            <li><span class="rule-num" aria-hidden="true">4</span><strong>不碰觸阻斷</strong><span class="rule-how">不劃線不放障礙</span></li>
+            <li><span class="rule-num" aria-hidden="true">5</span><strong>不妨礙通行</strong><span class="rule-how">人數多時分批看</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="container section" id="routes" aria-labelledby="routes-title">
+        <div class="section-head">
+          <h2 id="routes-title">校園三條觀察路線</h2>
+          <p>每個觀察點示範一種容易算錯的情況。看懂之後按「練習計數」，換你自己數一輪。</p>
+        </div>
+        <div class="segmented site-tabs" id="site-tabs" role="radiogroup" aria-label="選擇觀察點"></div>
+        <div class="sites" id="sites"></div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="container closing-inner">
+          <h2 id="closing-title">練習過了，就到現場記一場</h2>
+          <div class="closing-next">
+            <p class="lead">先用計數器看滿 5 分鐘，再把結果填進表單儲存。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#record">開始現場紀錄</a>
+              <a class="btn" href="#quiz">做六題測驗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PAGE 2: FIELD RECORDER (timer, dual counter, form, CSV)
+         ========================================================= -->
+    <div class="view view-app" id="view-record" data-view="record" hidden>
+      <div class="container">
+        <header class="page-head">
+          <h1>五分鐘雙向計數與紀錄表單</h1>
+          <p class="lead">先用計數器看滿 5 分鐘，再把結果填進表單儲存。紀錄只存在這台裝置的瀏覽器裡，請記得匯出 CSV 備份。</p>
+        </header>
+
+        <div class="record-grid">
+          <section class="entry timer-panel" aria-labelledby="timer-title">
+            <div class="entry-head">
+              <h2 id="timer-title">五分鐘雙向計數器</h2>
+              <label class="switch"><input type="checkbox" id="speed-toggle" /> 課堂展示 15 倍速</label>
+            </div>
+            <div class="timer-body">
+              <div class="timer-read">
+                <div class="timer-digits" id="timer-display" role="timer" aria-label="剩餘觀察時間">05:00</div>
+                <p class="timer-status" id="timer-status" aria-live="polite">尚未開始</p>
+              </div>
+              <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+              <div class="timer-actions">
+                <button type="button" class="btn btn-ink" id="timer-toggle"></button>
+                <button type="button" class="btn" id="timer-reset"></button>
+              </div>
+            </div>
+            <div class="entry-cells counters">
+              <div class="cell counter counter-1">
+                <p class="counter-label"><span class="sw sw-1" aria-hidden="true"></span>方向一（隻次）<span class="counter-def" id="live-def-1"></span></p>
+                <output class="counter-num" id="live-d1" aria-label="方向一目前隻次">0</output>
+                <div class="counter-btns">
+                  <button type="button" class="btn counter-minus" data-count="d1" data-delta="-1" aria-label="方向一減 1">−1</button>
+                  <button type="button" class="btn key-1 counter-plus" data-count="d1" data-delta="1" aria-label="方向一加 1">+1</button>
+                </div>
+              </div>
+              <div class="cell counter counter-2">
+                <p class="counter-label"><span class="sw sw-2" aria-hidden="true"></span>方向二（隻次）<span class="counter-def" id="live-def-2"></span></p>
+                <output class="counter-num" id="live-d2" aria-label="方向二目前隻次">0</output>
+                <div class="counter-btns">
+                  <button type="button" class="btn counter-minus" data-count="d2" data-delta="-1" aria-label="方向二減 1">−1</button>
+                  <button type="button" class="btn key-2 counter-plus" data-count="d2" data-delta="1" aria-label="方向二加 1">+1</button>
+                </div>
+              </div>
+            </div>
+            <div class="timer-foot">
+              <button type="button" class="btn btn-block" id="apply-counts"><svg class="icon" aria-hidden="true"><use href="#i-down" /></svg> 把計數填入紀錄表單</button>
+              <p class="timer-hint">身體中段越線才按 +1。計時結束會震動並發出提示音。回看影片核對時，也可以按鍵盤 1、2 加一。</p>
+            </div>
+          </section>
+
+          <div class="stack">
+            <form class="panel" id="record-form" novalidate>
+              <div class="panel-head">
+                <div>
+                  <h2 id="form-title">新增實地觀察紀錄</h2>
+                  <p>標 <span class="req">*</span> 的欄位必填。</p>
+                </div>
+                <p class="panel-aside" id="draft-badge">草稿會自動儲存</p>
+              </div>
+
+              <input type="hidden" id="edit-record-id" value="" />
+
+              <div class="form-grid">
+                <div class="field m-3">
+                  <label for="rec-point">觀察點編號 <span class="req">*</span></label>
+                  <select id="rec-point">
+                    <option value="A">觀察點 A（植栽邊緣步道）</option>
+                    <option value="B">觀察點 B（樹旁磚縫路線）</option>
+                    <option value="C">觀察點 C（牆腳陰涼走廊）</option>
+                    <option value="NEW">補測新編號（更換觀察點）</option>
+                  </select>
+                </div>
+                <div class="field m-3" id="custom-point-field" hidden>
+                  <label for="rec-custom-point">新觀察點編號（不可接在原點後） <span class="req">*</span></label>
+                  <input type="text" id="rec-custom-point" placeholder="例如：D（社館旁花台）" autocomplete="off" />
+                  <p class="field-error" id="err-rec-custom-point" hidden></p>
+                </div>
+                <div class="field s-3 m-3">
+                  <label for="rec-date">觀察日期 <span class="req">*</span></label>
+                  <input type="date" id="rec-date" class="num" />
+                  <p class="field-error" id="err-rec-date" hidden></p>
+                </div>
+                <div class="field s-3 m-3">
+                  <label for="rec-time">實際開始時間 <span class="req">*</span></label>
+                  <input type="time" id="rec-time" class="num" />
+                  <p class="field-error" id="err-rec-time" hidden></p>
+                </div>
+                <div class="field m-3">
+                  <label for="rec-observer">觀察者代碼 <span class="req">*</span></label>
+                  <input type="text" id="rec-observer" placeholder="例如：G1-林/陳" autocomplete="off" />
+                  <p class="field-error" id="err-rec-observer" hidden></p>
+                </div>
+
+                <div class="field s-3 m-2">
+                  <label for="rec-weather">天氣 <span class="req">*</span></label>
+                  <select id="rec-weather">
+                    <option value="晴">晴</option>
+                    <option value="多雲">多雲</option>
+                    <option value="陰">陰</option>
+                    <option value="雨">雨</option>
+                    <option value="微風">微風</option>
+                  </select>
+                </div>
+                <div class="field s-3 m-2">
+                  <label for="rec-ground">地表狀況 <span class="req">*</span></label>
+                  <select id="rec-ground">
+                    <option value="乾燥">乾燥</option>
+                    <option value="微濕">微濕</option>
+                    <option value="潮濕">潮濕</option>
+                  </select>
+                </div>
+                <div class="field m-2">
+                  <label for="rec-sunlight">日照情況 <span class="req">*</span></label>
+                  <select id="rec-sunlight">
+                    <option value="樹蔭遮蔽">樹蔭遮蔽</option>
+                    <option value="半日照">半日照</option>
+                    <option value="直射陽光">直射陽光</option>
+                    <option value="建築陰影">建築陰影</option>
+                  </select>
+                </div>
+
+                <div class="field m-3">
+                  <label for="rec-dir1-def">方向一定義（依照片標示） <span class="req">*</span></label>
+                  <input type="text" id="rec-dir1-def" autocomplete="off" />
+                  <p class="field-error" id="err-rec-dir1-def" hidden></p>
+                </div>
+                <div class="field m-3">
+                  <label for="rec-dir2-def">方向二定義（依照片標示） <span class="req">*</span></label>
+                  <input type="text" id="rec-dir2-def" autocomplete="off" />
+                  <p class="field-error" id="err-rec-dir2-def" hidden></p>
+                </div>
+
+                <div class="field m-3">
+                  <label for="rec-status">場次狀態 <span class="req">*</span></label>
+                  <select id="rec-status">
+                    <option value="完整5分鐘">完整 5 分鐘（正常計數）</option>
+                    <option value="零值紀錄">零值紀錄（線可重建、看滿 5 分鐘無蟻通過）</option>
+                    <option value="缺值-視線受阻">缺值 - 視線受阻（不計入通過率）</option>
+                    <option value="缺值-蟻路消失">缺值 - 蟻路消失（不計入通過率）</option>
+                    <option value="缺值-未完成">缺值 - 未完成或無法可靠計數</option>
+                  </select>
+                </div>
+                <div class="field m-3">
+                  <label for="rec-minutes">有效分鐘數</label>
+                  <input type="number" id="rec-minutes" value="5" readonly class="num" />
+                  <p class="field-hint">依場次狀態自動帶入：完整與零值是 5，缺值是 0。</p>
+                </div>
+
+                <div class="field" id="missing-alert" hidden>
+                  <p class="notice notice-danger"><strong>企劃書缺值處理規範：</strong>場次標記為「缺值」時，雙向隻次留空（NA），<strong>不可按較短時間比例推算為 5 分鐘</strong>，也不計入每分鐘通過率。請在備註說明原因。</p>
+                </div>
+
+                <div class="field s-3 count-field c-1" id="count-field-1">
+                  <label for="rec-dir1">方向一隻次 <span class="req">*</span></label>
+                  <input type="number" id="rec-dir1" min="0" step="1" inputmode="numeric" placeholder="0" />
+                  <p class="field-error" id="err-rec-dir1" hidden></p>
+                </div>
+                <div class="field s-3 count-field c-2" id="count-field-2">
+                  <label for="rec-dir2">方向二隻次 <span class="req">*</span></label>
+                  <input type="number" id="rec-dir2" min="0" step="1" inputmode="numeric" placeholder="0" />
+                  <p class="field-error" id="err-rec-dir2" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="rec-media">影像檔名編號（日期_地點） <span class="req">*</span></label>
+                  <input type="text" id="rec-media" class="num" autocomplete="off" />
+                  <p class="field-error" id="err-rec-media" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="rec-notes">現場觀察、干擾與搬運備註 <span class="req" id="notes-req" hidden>*</span></label>
+                  <textarea id="rec-notes" rows="2" placeholder="記錄停留現象、搬運物品（不清楚請寫「搬運不明物」）、清掃或行人干擾..."></textarea>
+                  <p class="field-error" id="err-rec-notes" hidden></p>
+                  <div class="field-tools">
+                    <button type="button" class="btn btn-sm" id="quick-note">＋ 搬運不明物</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg> <span id="submit-label">儲存本筆調查紀錄</span></button>
+                <button type="button" class="btn" id="cancel-edit" hidden>取消編輯</button>
+              </div>
+            </form>
+
+            <section class="panel" aria-labelledby="saved-title">
+              <div class="panel-head">
+                <div>
+                  <h2 id="saved-title">本機已儲存場次（<span id="saved-count">0</span>）</h2>
+                  <p>組員核對影片後，匯出到共用試算表。</p>
+                </div>
+                <button type="button" class="btn" id="export-csv"><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> 匯出 CSV</button>
+              </div>
+              <div class="records" id="records"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 3: RESULTS (dataset switch, grouped chart, table)
+         ========================================================= -->
+    <div class="view view-app" id="view-results" data-view="results" hidden>
+      <div class="container">
+        <header class="page-head">
+          <h1>三點三次蟻路通過隻次比較</h1>
+          <p class="lead">完整 5 分鐘的<strong>總通過隻次 = 方向一隻次 + 方向二隻次</strong>；<strong>每分鐘通過率 = 總隻次 ÷ 5</strong>。缺值場次留空並標註原因，不補零、不按比例推算。</p>
+        </header>
+
+        <div class="dataset-bar">
+          <div class="segmented" role="radiogroup" aria-label="資料來源">
+            <label><input type="radio" name="dataset" value="sample" checked /><span>範例資料</span></label>
+            <label><input type="radio" name="dataset" value="local" /><span>本機紀錄（<b id="local-count">0</b> 場）</span></label>
+          </div>
+          <p class="notice" id="dataset-note"></p>
+        </div>
+
+        <div class="stack">
+          <section class="panel" aria-labelledby="chart-title">
+            <div class="panel-head">
+              <h2 id="chart-title">各場次總通過隻次（隻次／5 分鐘）</h2>
+              <ul class="legend">
+                <li><span class="sw sw-1"></span>方向一</li>
+                <li><span class="sw sw-2"></span>方向二</li>
+                <li><span class="sw sw-na"></span>缺值留空</li>
+              </ul>
+            </div>
+            <div class="chart-scroll chart" id="chart"></div>
+            <p class="chart-hint" id="chart-hint" hidden></p>
+            <p class="summary-line" id="summary-line"></p>
+          </section>
+
+          <section class="panel" aria-labelledby="table-title">
+            <div class="panel-head">
+              <h2 id="table-title">觀察數據明細與每分鐘通過率</h2>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-title">
+              <table class="data-table" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">觀察點／場次</th>
+                    <th scope="col" role="columnheader" class="n">方向一</th>
+                    <th scope="col" role="columnheader" class="n">方向二</th>
+                    <th scope="col" role="columnheader" class="n">總隻次<small>隻次／5 分鐘</small></th>
+                    <th scope="col" role="columnheader" class="n">每分鐘通過率<small>隻次／分鐘</small></th>
+                    <th scope="col" role="columnheader">狀態與現場備註</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body" role="rowgroup"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="limits" id="limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">科學解釋範圍與推論限制</h2>
+            <ol>
+              <li>
+                <strong>隻次不等於不同螞蟻的隻數</strong>
+                <p>紀錄中包含同一隻螞蟻在五分鐘內往返越線的重複計數，因此不可直接換算成蟻群總數量。</p>
+              </li>
+              <li>
+                <strong>不預設屬於不同蟻群或特定物種</strong>
+                <p>A、B、C 三條路線可能屬於同一個地下蟻群的不同覓食支線，物種亦可能相同或不同。</p>
+              </li>
+              <li>
+                <strong>僅描述指定時段紀錄，不直接推論因果</strong>
+                <p>本教材僅如實呈現三個日期與時段的觀察數據，不使用九場資料直接斷言天氣、溫度或日照造成了活動差異。</p>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 4: SIX-QUESTION QUIZ
+         ========================================================= -->
+    <div class="view view-app" id="view-quiz" data-view="quiz" hidden>
+      <div class="container">
+        <header class="page-head">
+          <h1>校園蟻路觀察六題挑戰</h1>
+          <p class="lead">這是學習成效檢核，滿分 6 分。每題選好後按「確認答案」看解析，<strong>每題只計分一次</strong>。六題都答完會出現總分和錯題複習連結。</p>
+        </header>
+
+        <div class="quiz-grid">
+          <aside class="scoreboard" aria-labelledby="score-title">
+            <h2 id="score-title">作答進度</h2>
+            <div class="score-row"><span>已作答</span><span><b id="quiz-progress">0</b> / 6 題</span></div>
+            <div class="score-track"><div class="score-fill" id="quiz-bar"></div></div>
+            <div class="score-row"><span>目前得分</span><span><b id="quiz-score">0</b> / 6 分</span></div>
+            <button type="button" class="btn" id="quiz-reset"><svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg> 重新測驗</button>
+          </aside>
+          <div>
+            <div class="q-list" id="quiz-list"></div>
+            <section class="entry quiz-summary" id="quiz-summary" tabindex="-1" hidden></section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <p class="footer-brand">螞蟻上班中</p>
+        <p>淡江校園螞蟻路線觀察互動教材</p>
+        <p>觀察紀錄與測驗進度只存在這台裝置的瀏覽器裡，換裝置或清除瀏覽資料就會消失，請定期匯出 CSV 備份。</p>
+      </div>
+      <nav class="footer-nav" aria-label="頁尾選單">
+        <div>
+          <h2>教材</h2>
+          <ul>
+            <li><a href="#home">首頁</a></li>
+            <li><a href="#rules">友善觀察守則</a></li>
+            <li><a href="#routes">三條觀察路線</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>工具</h2>
+          <ul>
+            <li><a href="#record">現場紀錄</a></li>
+            <li><a href="#results">調查結果</a></li>
+            <li><a href="#quiz">六題測驗</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Phone navigation: same four pages as the top nav -->
+  <nav class="tab-bar" aria-label="主選單">
+    <a href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home" /></svg>首頁</a>
+    <a href="#record" data-nav="record"><svg class="icon" aria-hidden="true"><use href="#i-record" /></svg>現場紀錄</a>
+    <a href="#results" data-nav="results"><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg>調查結果</a>
+    <a href="#quiz" data-nav="quiz"><svg class="icon" aria-hidden="true"><use href="#i-quiz" /></svg>六題測驗</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon" aria-hidden="true"><use id="toast-icon" href="#i-info" /></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <noscript><p class="noscript">這份互動教材需要開啟 JavaScript 才能使用計數器、圖表與測驗。</p></noscript>
+
+  <!-- =========================================================
+       APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+  (() => {
+    'use strict';
+
+    /**
+     * 1. HELPERS
+     */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    // Everything typed by a user goes through esc() before it is written into the page.
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ESC_MAP[c]);
+    const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    const pad2 = n => String(n).padStart(2, '0');
+    // Local calendar date and time (toISOString() would give the UTC date, a day behind before 08:00 in Taiwan).
+    const localDate = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    const localTime = (d = new Date()) => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const STORAGE_KEY_RECORDS = 'tku_ant_trail_records_v1';
+    const STORAGE_KEY_DRAFT = 'tku_ant_trail_draft_v1';
+    const STORAGE_KEY_QUIZ = 'tku_ant_trail_quiz_v1';
+    const STORAGE_KEY_REPORT = 'tku_ant_trail_report_v1';
+
+    /**
+     * Completion report (optional): how the teacher learns who finished.
+     * Paste the pre-filled link of the course's Google Form between the quotes. Make that link with the
+     * word SCORE typed into the quiz-score question and RECORDS into the saved-sessions question; the page
+     * swaps in the real numbers. Left empty, the report block does not appear at all.
+     */
+    const REPORT_FORM_LINK = '';
+
+    // localStorage can throw (private mode, storage full, blocked by the browser), so every access is guarded.
+    const store = {
+      get(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+      },
+      remove(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
+    };
+
+    let toastTimer = null;
+    function showToast(message, type = 'info') {
+      const box = $('#toast');
+      $('#toast-text').textContent = message;
+      $('#toast-icon').setAttribute('href', type === 'success' ? '#i-check' : type === 'error' ? '#i-alert' : '#i-info');
+      box.classList.toggle('is-error', type === 'error');
+      box.classList.toggle('is-success', type === 'success');
+      box.classList.add('is-open');
+      clearTimeout(toastTimer);
+      // Longer messages stay longer so they can actually be read.
+      toastTimer = setTimeout(() => box.classList.remove('is-open'), clamp(2600 + message.length * 70, 3200, 7000));
+    }
+
+    function flash(el) {
+      if (!el) return;
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1900);
+    }
+
+    function buzz(pattern) {
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* ignore */ }
+    }
+
+    /**
+     * 2. ROUTER
+     * Pages are addressed by the URL hash (#home, #record, #results, #quiz), so the browser's
+     * back button, reload and shared links all work. Any other hash is treated as an anchor
+     * inside one of the pages (#how, #site-A, #rules, #limits).
+     */
+    const VIEW_TITLES = { home: '', record: '現場紀錄', results: '調查結果', quiz: '六題測驗' };
+    const SITE_TITLE = '螞蟻上班中｜淡江校園螞蟻路線觀察互動教材';
+    let currentView = null;
+
+    function resolveHash() {
+      const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (!raw) return { view: 'home', anchor: null };
+      if (raw in VIEW_TITLES) return { view: raw, anchor: null };
+      const el = document.getElementById(raw);
+      const holder = el && el.closest('.view');
+      return holder ? { view: holder.dataset.view, anchor: el } : { view: 'home', anchor: null };
+    }
+
+    function route(isFirstLoad) {
+      const { view, anchor } = resolveHash();
+      const changed = view !== currentView;
+      currentView = view;
+
+      $$('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
+      $$('[data-nav]').forEach(a => {
+        if (a.dataset.nav === view) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      document.title = VIEW_TITLES[view] ? `${VIEW_TITLES[view]}｜螞蟻上班中` : SITE_TITLE;
+
+      if (view === 'results') renderResults();
+
+      if (anchor) {
+        const card = anchor.closest('.site');
+        if (card) showSite(card.id.replace('site-', '')); // a link to one site switches to it first
+        requestAnimationFrame(() => {
+          anchor.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+          flash(anchor.matches('.site, .rules-band, .limits, .split') ? (anchor.matches('.site') ? anchor : null) : anchor);
+        });
+      } else if (changed && !isFirstLoad) {
+        window.scrollTo(0, 0);
+        $('#main').focus({ preventScroll: true });
+      }
+    }
+
+    window.addEventListener('hashchange', () => route(false));
+    // A printed copy carries all three sites and every folded note; the screen goes back afterwards.
+    window.addEventListener('beforeprint', () => {
+      $$('details').forEach(d => { d.open = true; });
+      SITES.forEach(site => { $(`#site-${site.id}`).hidden = false; drawSite(site); });
+    });
+    window.addEventListener('afterprint', () => {
+      const on = $('#site-tabs input:checked');
+      if (on) showSite(on.value);
+    });
+    // Clicking a link to the hash we are already on fires no hashchange, so handle it by hand.
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href^="#"]');
+      if (link && link.getAttribute('href') === location.hash) route(false);
+    });
+
+    /**
+     * 3. HOME: OBSERVATION SITES AND THE COUNTING SIMULATION
+     */
+    // Three observation points (matches proposal chapters 3 and 5).
+    // `script` choreographs the ants: t = spawn second, kind = behaviour, y = lane (% of height).
+    const SITES = [
+      {
+        id: 'A',
+        name: '植栽邊緣步道',
+        tag: '花台石緣 × 地磚接縫',
+        landmark: '以花台轉角石塊邊緣對齊紅色地磚接縫，設定一條垂直橫跨步道的假想觀察線（現場不畫線）。',
+        dir1: '由花台往步道', dir2: '由步道往花台',
+        dir1Def: '由花台往步道方向（左→右）', dir2Def: '由步道往花台方向（右→左）',
+        evidenceTitle: '有證據的現場發現：搬運與折返行為',
+        evidenceText: '在 5 分鐘影像回看中，觀察到部分個體搬運白色碎屑（紀錄為「搬運不明物」）沿方向一移動；另有 2 隻個體在越過觀察線後 3 秒內折返再次越線，依規則計為 2 隻次。',
+        limitation: '限制說明：此路線緊鄰人行步道，下課尖峰時段易受行人腳步陰影或清掃干擾，若視線受阻須標記為缺值。',
+        scene: 'pavement',
+        pins: [
+          { x: 24, y: 24, label: '固定地標設定', title: '花台石塊邊緣地標', detail: '選用不會移動的花台石塊轉角對齊磁磚接縫作為假想觀察線基準，確保三個不同日期都能在完全相同位置拍攝與計數。' },
+          { x: 50, y: 52, label: '越線判定規則', title: '身體中段越線才計數', detail: '須等螞蟻的「身體中段（胸部）」完全跨過紅色假想線才計 1 次；若僅觸角伸過線或停在線上不動，不可重複加計。' },
+          { x: 78, y: 82, label: '現場觀察發現', title: '搬運不明物與折返紀錄', detail: '影像中可見螞蟻搬運小型碎屑通過，物品無法辨識時統一備註「搬運不明物」，不自行猜測為食物或建材。' }
+        ],
+        script: [
+          { t: 0.5, kind: 'cross', from: 'L', y: 46, crumb: true },
+          { t: 3, kind: 'cross', from: 'R', y: 62 },
+          { t: 5.5, kind: 'uturn', from: 'L', y: 36 },
+          { t: 9.5, kind: 'cross', from: 'L', y: 72 },
+          { t: 12, kind: 'cross', from: 'R', y: 52, crumb: true },
+          { t: 15, kind: 'uturn', from: 'R', y: 64 },
+          { t: 18.5, kind: 'cross', from: 'L', y: 42 }
+        ]
+      },
+      {
+        id: 'B',
+        name: '樹旁磚縫路線',
+        tag: '老樹根際 × 紅磚隙縫',
+        landmark: '以樹穴水泥框邊緣延伸至第三塊紅磚接縫作為假想觀察線，蟻路多沿磚縫凹槽行進。',
+        dir1: '由樹根往草地', dir2: '由草地往樹根',
+        dir1Def: '由樹根往草地方向（左→右）', dir2Def: '由草地往樹根方向（右→左）',
+        evidenceTitle: '有證據的現場發現：沿線走動未越線現象',
+        evidenceText: '樹旁磚縫凹槽與假想觀察線呈斜交，常有螞蟻沿著磚縫邊緣走動但身體中段並未跨過觀察線；核對影片時需慢放確認是否真正越線。',
+        limitation: '限制說明：樹葉飄落可能遮蔽鏡頭畫面，且無法從外觀判斷此處螞蟻是否與觀察點 A 屬於同一蟻群。',
+        scene: 'brick',
+        pins: [
+          { x: 20, y: 70, label: '樹穴邊緣地標', title: '樹穴水泥框固定點', detail: '利用樹穴水泥框缺口作為定位點，確保每次手機支架架設高度與俯拍角度一致。' },
+          { x: 50, y: 84, label: '沿線未越線案例', title: '沿線走動但未越線不計', detail: '動畫中可見部分螞蟻走到紅線旁就轉彎沿線平行移動，因身體中段未越過假想線，不列入通過隻次。' },
+          { x: 78, y: 18, label: '落葉干擾處理', title: '視線受阻須記為缺值', detail: '若落葉覆蓋觀察線導致無法看清雙向通過情形，該場次應標記「缺值-視線受阻」，不可用前 2 分鐘數據乘以 2.5 推算。' }
+        ],
+        script: [
+          { t: 0.5, kind: 'cross', from: 'L', y: 50 },
+          { t: 3, kind: 'along', from: 'L', y: 32 },
+          { t: 6, kind: 'cross', from: 'R', y: 57, crumb: true },
+          { t: 9, kind: 'cross', from: 'L', y: 28 },
+          { t: 12, kind: 'along', from: 'R', y: 36 },
+          { t: 15, kind: 'cross', from: 'R', y: 44 },
+          { t: 18, kind: 'uturn', from: 'L', y: 40 }
+        ]
+      },
+      {
+        id: 'C',
+        name: '牆腳陰涼走廊',
+        tag: '建築牆腳 × 排水溝緣',
+        landmark: '以走廊牆腳磁磚垂直縫隙對齊地面伸縮縫設定假想觀察線，光線較暗但受陽光直射影響小。',
+        dir1: '由樓梯口往走廊', dir2: '由走廊往樓梯口',
+        dir1Def: '由樓梯口往走廊方向（左→右）', dir2Def: '由走廊往樓梯口方向（右→左）',
+        evidenceTitle: '有證據的現場發現：零值紀錄與低流量對比',
+        evidenceText: '在第三次觀察時，觀察線地標清晰可辨且完整錄影 5 分鐘，期間無任何螞蟻越過觀察線，依規範如實記錄為「零值（0 隻次）」。',
+        limitation: '限制說明：走廊陰涼處光線較弱，手機錄影需先確認對焦清晰度；零值僅代表該 5 分鐘無通過，不代表蟻群已消失。',
+        scene: 'corridor',
+        pins: [
+          { x: 30, y: 12, label: '牆腳伸縮縫地標', title: '地面伸縮縫假想線', detail: '走廊地面筆直的伸縮縫是極佳的天然參考線，照片標註方向箭頭後即可清楚區分雙向移動。' },
+          { x: 50, y: 30, label: '零值紀錄規範', title: '零值與缺值的關鍵差異', detail: '觀察線可重建、看滿 5 分鐘且沒有螞蟻通過，記為「0」；若是找不到原位置或未看滿 5 分鐘，則必須記為「缺值」。' },
+          { x: 78, y: 82, label: '流量停留觀察', title: '短暫觸角接觸停留', detail: '兩隻螞蟻在線上相遇停留 2 秒後各自繼續前進，只需在牠們越線時各計 1 次，停留期間不重複加計。' }
+        ],
+        script: [
+          { t: 1, kind: 'stop', from: 'L', y: 44 },
+          { t: 5, kind: 'cross', from: 'L', y: 66 },
+          { t: 10, kind: 'meet', from: 'L', y: 52, g: 'meet' },
+          { t: 10, kind: 'meet', from: 'R', y: 58, g: 'meet' },
+          { t: 16, kind: 'stop', from: 'R', y: 72 },
+          { t: 19, kind: 'cross', from: 'R', y: 38 }
+        ]
+      }
+    ];
+
+    // Hints drawn above the special ants while the demo loop plays (hidden during a practice round).
+    const KIND_LABELS = { uturn: '折返：計 2 隻次', along: '沿線走：不計', stop: '停在線上：不計', meet: '相遇停留：越線各計 1' };
+    const KIND_SPEED = { cross: 14, uturn: 16, along: 13, stop: 14, meet: 13 };
+    const LINE_X = 50; // The observation line sits at 50% of the stage width.
+
+    // The hero demo: one short loop on the same stage engine, keeping its own running tally.
+    const HERO = {
+      id: 'hero', scene: 'pavement', paused: false,
+      script: [
+        { t: 0.4, kind: 'cross', from: 'L', y: 44 },
+        { t: 2.2, kind: 'cross', from: 'R', y: 66, crumb: true },
+        { t: 4.2, kind: 'uturn', from: 'L', y: 54 },
+        { t: 8, kind: 'stop', from: 'R', y: 76 },
+        { t: 11, kind: 'cross', from: 'L', y: 62 }
+      ]
+    };
+    const STAGES = [HERO, ...SITES];
+
+    function buildPath(kind, y) {
+      // Paths are written for an ant entering from the left; x and y are percentages of the stage.
+      switch (kind) {
+        case 'uturn': return [{ x: -6, y }, { x: 64, y }, { x: 64, y: y + 7 }, { x: -6, y: y + 7 }];
+        case 'stop': return [{ x: -6, y }, { x: 49, y, pause: 2.2 }, { x: -6, y }];
+        case 'along': {
+          const y2 = y + 26 > 84 ? y - 26 : y + 26;
+          return [{ x: -6, y }, { x: 46.5, y }, { x: 46.5, y: y2 }, { x: 30, y: y2 }, { x: -6, y }];
+        }
+        case 'meet': return [{ x: -6, y }, { x: 46, y, pause: 2 }, { x: 106, y }];
+        default: return [{ x: -6, y }, { x: 106, y }];
+      }
+    }
+
+    function buildAnts(site, practice) {
+      const groups = {};
+      return site.script.map((spec, index) => {
+        const gid = spec.g || `solo${index}`;
+        if (!groups[gid]) {
+          // A practice round shuffles timing, lanes and direction so it cannot be memorised from the demo.
+          groups[gid] = practice
+            ? { flip: spec.g ? false : Math.random() < 0.5, jitter: (Math.random() - 0.5) * 1.6 }
+            : { flip: false, jitter: 0 };
+        }
+        const group = groups[gid];
+        const mirrored = (spec.from === 'R') !== group.flip;
+        const lane = spec.y + (practice && !spec.g ? (Math.random() - 0.5) * 5 : 0);
+        const path = buildPath(spec.kind, lane).map(p => ({ ...p, x: mirrored ? 100 - p.x : p.x }));
+        return {
+          kind: spec.kind, crumb: !!spec.crumb, path,
+          t0: Math.max(0, spec.t + group.jitter),
+          x: path[0].x, y: path[0].y, next: 1,
+          speed: KIND_SPEED[spec.kind], pause: 0, done: false,
+          hx: mirrored ? -1 : 1, hy: 0, angle: mirrored ? Math.PI : 0, walk: 0
+        };
+      });
+    }
+
+    function resetSim(site, mode) {
+      const ants = buildAnts(site, mode === 'practice');
+      site.sim = { mode, ants, t: 0, gap: 0, truth: { d1: 0, d2: 0 }, posed: false, length: 30 };
+    }
+
+    function advanceAnt(sim, ant, dt, ratio, widthPx) {
+      if (ant.pause > 0) { ant.pause -= dt; return; }
+      let budget = ant.speed * dt;
+      while (budget > 0 && !ant.done) {
+        const target = ant.path[ant.next];
+        const dx = target.x - ant.x;
+        const dyRaw = target.y - ant.y;
+        const dy = dyRaw * ratio; // express vertical distance in the same unit as horizontal distance
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1e-6) { ant.hx = dx; ant.hy = dy; }
+        let nx, ny;
+        if (dist <= budget) {
+          nx = target.x; ny = target.y; budget -= dist;
+          ant.next += 1;
+          if (target.pause) { ant.pause = target.pause; budget = 0; }
+          if (ant.next >= ant.path.length) ant.done = true;
+        } else {
+          const k = budget / dist;
+          nx = ant.x + dx * k; ny = ant.y + dyRaw * k; budget = 0;
+        }
+        // The counting rule itself: the body centre (thorax) has to pass the line.
+        if (ant.x < LINE_X && nx >= LINE_X) sim.truth.d1 += 1;
+        else if (ant.x > LINE_X && nx <= LINE_X) sim.truth.d2 += 1;
+        ant.walk += Math.hypot(nx - ant.x, (ny - ant.y) * ratio) * widthPx / 100;
+        ant.x = nx; ant.y = ny;
+      }
+    }
+
+    function stepSim(site, dt) {
+      const sim = site.sim;
+      const ratio = site.h / site.w;
+      sim.t += dt;
+      let allDone = true;
+      sim.ants.forEach(ant => {
+        if (ant.done) return;
+        allDone = false;
+        if (sim.t < ant.t0) return;
+        advanceAnt(sim, ant, dt, ratio, site.w);
+        const targetAngle = Math.atan2(ant.hy, ant.hx);
+        let diff = targetAngle - ant.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        ant.angle += diff * Math.min(1, dt * 12);
+      });
+      if (!allDone) return;
+      if (sim.mode === 'practice') finishPractice(site);
+      else { sim.gap += dt; if (sim.gap > 1.2) resetSim(site, 'demo'); }
+    }
+
+    /* ----- Canvas drawing ----- */
+    function roundedRect(ctx, x, y, w, h, r) {
+      // ctx.roundRect is missing in older Safari, so the path is built by hand.
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function strokeLine(ctx, x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+    function fillEllipse(ctx, x, y, rx, ry, color, rot = 0) { ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); ctx.fill(); }
+
+    const SCENES = {
+      // Site A: planter (top left) whose stone corner meets a tile seam; the line follows that seam.
+      pavement(ctx, w, h) {
+        ctx.fillStyle = '#e6d8cc'; ctx.fillRect(0, 0, w, h);
+        const tile = clamp(w / 9, 44, 74);
+        const pw = w / 2, ph = h * 0.24;
+        ctx.strokeStyle = '#cdbbac'; ctx.lineWidth = 1.5;
+        for (let x = (w / 2) % tile; x < w; x += tile) strokeLine(ctx, x, 0, x, h);
+        for (let y = ph % tile; y < h; y += tile) strokeLine(ctx, 0, y, w, y);
+        ctx.fillStyle = '#4f7d43'; ctx.fillRect(0, 0, pw, ph);
+        for (let i = 0; i < 26; i++) {
+          const fx = ((i * 73) % 100) / 100 * (pw - 20) + 8;
+          const fy = ((i * 37) % 100) / 100 * (ph - 18) + 4;
+          fillEllipse(ctx, fx, fy, 9, 5, i % 3 ? '#67984f' : '#3d6a36', (i % 5) * 0.6);
+        }
+        ctx.fillStyle = '#a3aaa0'; ctx.fillRect(0, ph - 10, pw, 10); ctx.fillRect(pw - 10, 0, 10, ph);
+        ctx.strokeStyle = '#858d83'; ctx.lineWidth = 1;
+        for (let x = pw - 10; x > 0; x -= 38) strokeLine(ctx, x, ph - 10, x, ph);
+        strokeLine(ctx, pw - 10, ph - 10, pw, ph - 10);
+      },
+      // Site B: running-bond bricks, tree pit (bottom left), grass strip (right), fallen leaves.
+      brick(ctx, w, h) {
+        ctx.fillStyle = '#c98a70'; ctx.fillRect(0, 0, w, h);
+        const bh = clamp(h / 7, 26, 42), bw = bh * 2.2;
+        for (let r = 0; r * bh < h; r++) {
+          const offset = (r % 2) * bw / 2;
+          let c = 0;
+          for (let x = ((w / 2 + offset) % bw) - bw; x < w; x += bw, c++) {
+            if ((r * 7 + c * 13) % 5 === 0) { ctx.fillStyle = 'rgba(110, 50, 30, .13)'; ctx.fillRect(x, r * bh, bw, bh); }
+            else if ((r * 5 + c * 11) % 7 === 0) { ctx.fillStyle = 'rgba(255, 225, 200, .14)'; ctx.fillRect(x, r * bh, bw, bh); }
+          }
+        }
+        ctx.strokeStyle = '#ecdccf'; ctx.lineWidth = 2;
+        for (let r = 0; r * bh < h; r++) {
+          const y = r * bh, offset = (r % 2) * bw / 2;
+          strokeLine(ctx, 0, y, w, y);
+          for (let x = ((w / 2 + offset) % bw) - bw; x < w; x += bw) strokeLine(ctx, x, y, x, y + bh);
+        }
+        const gx = w * 0.91;
+        ctx.fillStyle = '#6c9a57'; ctx.fillRect(gx, 0, w - gx, h);
+        ctx.strokeStyle = '#4c7a41'; ctx.lineWidth = 1.5;
+        for (let i = 0; i < 16; i++) {
+          const tx = gx + 6 + ((i * 41) % 100) / 100 * (w - gx - 10), ty = ((i * 29) % 100) / 100 * h;
+          strokeLine(ctx, tx, ty, tx - 3, ty - 8); strokeLine(ctx, tx, ty, tx + 3, ty - 7);
+        }
+        const px = w * 0.2, py = h * 0.7;
+        ctx.fillStyle = '#b7bab1'; ctx.fillRect(0, py, px, h - py);
+        ctx.fillStyle = '#6a513e'; ctx.fillRect(0, py + 9, px - 9, h - py - 9);
+        fillEllipse(ctx, px * 0.2, h * 0.99, px * 0.5, h * 0.2, '#4b382b');
+        ctx.strokeStyle = '#4b382b'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        strokeLine(ctx, px * 0.4, h * 0.9, px * 0.75, h * 0.8); ctx.lineCap = 'butt';
+        [[0.74, 0.14, 0.4, '#b98a2e'], [0.8, 0.24, 2.1, '#8a9a3c'], [0.7, 0.3, 1.2, '#a8672a'], [0.84, 0.1, 2.8, '#c49a3a']].forEach(([lx, ly, rot, color]) => {
+          fillEllipse(ctx, lx * w, ly * h, 10, 4.5, color, rot);
+        });
+      },
+      // Site C: shaded corridor, wall skirting (top), stair edges (left), drain grating (bottom).
+      corridor(ctx, w, h) {
+        ctx.fillStyle = '#ced6da'; ctx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 70; i++) {
+          const sx = ((i * 61) % 100) / 100 * w, sy = ((i * 43) % 100) / 100 * h;
+          fillEllipse(ctx, sx, sy, 1.6, 1.6, i % 2 ? 'rgba(90, 105, 115, .28)' : 'rgba(255, 255, 255, .5)');
+        }
+        const wallH = h * 0.2, tile = clamp(w / 8, 50, 86);
+        ctx.fillStyle = '#93a0a9'; ctx.fillRect(0, 0, w, wallH);
+        ctx.fillStyle = '#7d8a94'; ctx.fillRect(0, 0, w, wallH * 0.35);
+        ctx.strokeStyle = '#b4bfc6'; ctx.lineWidth = 1.5;
+        for (let x = (w / 2) % tile; x < w; x += tile) strokeLine(ctx, x, wallH * 0.35, x, wallH);
+        ctx.strokeStyle = '#98a4ac'; ctx.lineWidth = 3;
+        strokeLine(ctx, w / 2, wallH, w / 2, h);
+        const stepW = w * 0.035;
+        ['#a9b3ba', '#b6bfc5', '#c2cacf'].forEach((color, i) => {
+          ctx.fillStyle = color; ctx.fillRect(i * stepW, wallH, stepW, h - wallH);
+          ctx.strokeStyle = '#7c8890'; ctx.lineWidth = 2;
+          strokeLine(ctx, (i + 1) * stepW, wallH, (i + 1) * stepW, h);
+        });
+        const drainY = h * 0.91;
+        ctx.fillStyle = '#79838a'; ctx.fillRect(0, drainY, w, h - drainY);
+        ctx.fillStyle = '#3f474d';
+        for (let x = 8; x < w - 8; x += 16) ctx.fillRect(x, drainY + (h - drainY) * 0.3, 9, (h - drainY) * 0.4);
+        const shade = ctx.createLinearGradient(0, 0, 0, h * 0.7);
+        shade.addColorStop(0, 'rgba(20, 32, 44, .22)'); shade.addColorStop(1, 'rgba(20, 32, 44, 0)');
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, w, h);
+      }
+    };
+
+    function drawLine(ctx, w, h) {
+      const x = w / 2;
+      ctx.save();
+      ctx.strokeStyle = '#d32222'; ctx.lineWidth = 3; ctx.setLineDash([9, 6]);
+      strokeLine(ctx, x, 30, x, h - 6);
+      ctx.restore();
+      ctx.fillStyle = '#d32222'; roundedRect(ctx, x - 44, 6, 88, 24, 6); ctx.fill();
+      ctx.fillStyle = '#fbf9f5'; ctx.font = '600 13px "Red Hat Text", "Noto Sans TC", "PingFang TC", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('假想觀察線', x, 18.5);
+    }
+
+    function drawAnt(ctx, ant, px, py, scale) {
+      ctx.save();
+      ctx.translate(px, py); ctx.rotate(ant.angle); ctx.scale(scale, scale);
+      const swing = Math.sin(ant.walk * 0.55) * 2.6;
+      ctx.strokeStyle = '#1c1512'; ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+      [-3.4, 0, 3.4].forEach((lx, i) => {
+        const s = i === 1 ? -swing : swing;
+        strokeLine(ctx, lx, -1.5, lx + (i - 1) * 1.6 + s, -7.5);
+        strokeLine(ctx, lx, 1.5, lx + (i - 1) * 1.6 - s, 7.5);
+      });
+      ctx.beginPath(); ctx.moveTo(8.4, -1.2); ctx.quadraticCurveTo(11.5, -4.5, 13.5, -3.4);
+      ctx.moveTo(8.4, 1.2); ctx.quadraticCurveTo(11.5, 4.5, 13.5, 3.4); ctx.stroke();
+      fillEllipse(ctx, -7.6, 0, 5.2, 3.7, '#241a16');
+      fillEllipse(ctx, 0, 0, 3.5, 2.5, '#5c3726');
+      fillEllipse(ctx, 6.4, 0, 3.1, 2.8, '#1c1512');
+      if (ant.crumb) {
+        ctx.fillStyle = '#fff8e3'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(11.6, 0, 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAntLabel(ctx, text, px, py, w, h, pins) {
+      ctx.font = '600 12px "Red Hat Text", "Noto Sans TC", "PingFang TC", sans-serif';
+      const tw = ctx.measureText(text).width + 14, th = 20;
+      // The numbered markers are buttons laid over the canvas, so a label must never slide under one.
+      const hitsPin = (x, y) => (pins || []).some(p => {
+        const cx = p.x / 100 * w, cy = p.y / 100 * h;
+        return Math.hypot(cx - clamp(cx, x, x + tw), cy - clamp(cy, y, y + th)) < 20;
+      });
+      const mid = clamp(px - tw / 2, 4, w - tw - 4);
+      const spots = [[mid, py - 32], [mid, py + 14], [clamp(px + 18, 4, w - tw - 4), py - 10], [clamp(px - tw - 18, 4, w - tw - 4), py - 10]];
+      const [x, y] = spots.find(([sx, sy]) => sy >= 4 && sy + th <= h - 4 && !hitsPin(sx, sy)) || spots[0];
+      ctx.fillStyle = 'rgba(28, 25, 23, .9)'; roundedRect(ctx, x, y, tw, th, 5); ctx.fill();
+      ctx.fillStyle = '#f6f2ea'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, x + 7, y + 10.5);
+    }
+
+    function drawSite(site) {
+      const { canvas, ctx, sim } = site;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return false;
+      const dpr = window.devicePixelRatio || 1;
+      // Size the backing store every frame it is out of date; this also recovers after the page
+      // was resized while the home view was hidden.
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      }
+      site.w = w; site.h = h;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      SCENES[site.scene](ctx, w, h);
+      drawLine(ctx, w, h);
+      const scale = clamp(w / 480, 0.85, 1.3);
+      sim.ants.forEach(ant => {
+        if (sim.t < ant.t0 || ant.done) return;
+        drawAnt(ctx, ant, ant.x / 100 * w, ant.y / 100 * h, scale);
+      });
+      if (sim.mode === 'demo') {
+        sim.ants.forEach(ant => {
+          if (sim.t < ant.t0 || ant.done || !KIND_LABELS[ant.kind]) return;
+          drawAntLabel(ctx, KIND_LABELS[ant.kind], ant.x / 100 * w, ant.y / 100 * h, w, h, site.pins);
+        });
+      }
+      return true;
+    }
+
+    function runStage(site, dt) {
+      if (!site.onScreen) return;
+      if (!drawSite(site)) return;
+      const sim = site.sim;
+      if (reduceMotion.matches && sim.mode === 'demo') {
+        // No looping animation for people who asked for reduced motion: show one posed frame.
+        if (!sim.posed) {
+          for (let i = 0; i < 150; i++) stepSim(site, 0.05);
+          site.sim.posed = true;
+          drawSite(site);
+          if (site.onTally) site.onTally(site.sim.truth);
+        }
+        return;
+      }
+      if (site.paused && sim.mode === 'demo') return; // the visible pause control
+      stepSim(site, dt);
+      if (site.onTally) site.onTally(site.sim.truth);
+      if (site.sim.mode === 'practice') {
+        const fill = $(`#practice-fill-${site.id}`);
+        if (fill) fill.style.transform = `scaleX(${clamp(site.sim.t / site.sim.length, 0, 1)})`;
+      }
+    }
+
+    let lastFrame = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastFrame) / 1000); // real elapsed time, so 60 Hz and 120 Hz screens match
+      lastFrame = now;
+      if (currentView === 'home' && !document.hidden) STAGES.forEach(site => runStage(site, dt));
+      requestAnimationFrame(frame);
+    }
+
+    /* ----- Site cards and the practice round ----- */
+    function siteCardHTML(s) {
+      return `
+        <article class="site" id="site-${s.id}">
+          <header class="site-head">
+            <div class="site-title">
+              <h3>觀察點 ${s.id}：${esc(s.name)}</h3>
+              <p>固定地標：${esc(s.tag)}</p>
+            </div>
+          </header>
+          <div class="site-body">
+            <div class="stage">
+              <div class="stage-frame" id="frame-${s.id}">
+                <canvas id="canvas-${s.id}" role="img" aria-label="觀察點 ${s.id} 示意動畫：螞蟻沿路線走過畫面中央的紅色假想觀察線。"></canvas>
+                ${s.pins.map((p, i) => `<button type="button" class="pin" style="left:${p.x}%;top:${p.y}%" data-pin="${s.id}-${i}" aria-label="標記 ${i + 1}：${esc(p.title)}">${i + 1}</button>`).join('')}
+              </div>
+              <ul class="dirs">
+                <li class="dir"><span class="sw sw-1" aria-hidden="true"></span><b>方向一</b>${icon('right')}${esc(s.dir1)}</li>
+                <li class="dir"><span class="sw sw-2" aria-hidden="true"></span><b>方向二</b>${icon('left')}${esc(s.dir2)}</li>
+              </ul>
+              <div class="practice" id="practice-${s.id}" data-site="${s.id}"></div>
+            </div>
+            <div class="site-side">
+              <section>
+                <h4>畫面標記說明</h4>
+                <ol class="pin-list ruled">
+                  ${s.pins.map((p, i) => `
+                    <li id="pin-${s.id}-${i}">
+                      <span class="pin-num" aria-hidden="true">${i + 1}</span>
+                      <div><strong>${esc(p.title)}</strong><p>${esc(p.detail)}</p></div>
+                    </li>`).join('')}
+                </ol>
+              </section>
+              <details class="site-more">
+                <summary>觀察線設定與現場發現${icon('down')}</summary>
+                <div class="site-notes">
+                  <section>
+                    <h4>假想觀察線設定</h4>
+                    <p>${esc(s.landmark)}</p>
+                  </section>
+                  <section>
+                    <h4>${esc(s.evidenceTitle)}</h4>
+                    <p><span class="chip chip-sample">範例情境</span>${esc(s.evidenceText)}</p>
+                    <p class="limit">${esc(s.limitation)}</p>
+                  </section>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderPractice(site) {
+      const box = $(`#practice-${site.id}`);
+      const p = site.practice;
+      $(`#frame-${site.id}`).classList.toggle('is-practising', p.phase === 'running');
+
+      if (p.phase === 'idle') {
+        box.innerHTML = `
+          <div class="practice-intro">
+            <button type="button" class="btn btn-ink" data-act="start">${icon('play')} 練習計數</button>
+            <button type="button" class="btn" data-act="pause" data-loop-toggle>${site.paused ? '播放動畫' : '暫停動畫'}</button>
+            <p>一輪大約 30 秒。螞蟻的身體中段越過紅線時，按對應方向的 +1。</p>
+          </div>`;
+        return;
+      }
+
+      if (p.phase === 'running') {
+        box.innerHTML = `
+          <div class="practice-track"><div class="practice-fill" id="practice-fill-${site.id}"></div></div>
+          <p class="practice-prompt">盯緊紅色假想線，身體中段越線才按。</p>
+          <div class="tally-pair">
+            <div class="tally tally-1">
+              <button type="button" class="btn key-1 tally-plus" data-act="inc" data-dir="d1"><span>方向一 ${icon('right')}<span class="vh">加 1</span></span><output id="tally-${site.id}-d1" aria-live="off">0</output></button>
+              <button type="button" class="btn btn-sm tally-minus" data-act="dec" data-dir="d1" aria-label="方向一減 1">−1</button>
+            </div>
+            <div class="tally tally-2">
+              <button type="button" class="btn key-2 tally-plus" data-act="inc" data-dir="d2"><span>方向二 ${icon('left')}<span class="vh">加 1</span></span><output id="tally-${site.id}-d2" aria-live="off">0</output></button>
+              <button type="button" class="btn btn-sm tally-minus" data-act="dec" data-dir="d2" aria-label="方向二減 1">−1</button>
+            </div>
+          </div>
+          <div class="practice-actions">
+            <button type="button" class="btn btn-sm" data-act="check">提早核對答案</button>
+            <button type="button" class="btn btn-sm" data-act="close">結束練習</button>
+          </div>`;
+        return;
+      }
+
+      // phase === 'done'
+      const r = p.result;
+      const match = r.user.d1 === r.truth.d1 && r.user.d2 === r.truth.d2;
+      const diffText = (mine, truth) => mine === truth ? '一致' : mine > truth ? `多算 ${mine - truth}` : `少算 ${truth - mine}`;
+      const tips = [];
+      if (r.kinds.uturn) tips.push(`有 ${r.kinds.uturn} 隻越線後折返再越線：兩個方向各計 1 隻次，同一隻螞蟻貢獻 2 隻次。`);
+      if (r.kinds.along) tips.push(`有 ${r.kinds.along} 隻走到線旁就沿著線走：身體中段沒有越線，不計。`);
+      if (r.kinds.stop) tips.push(`有 ${r.kinds.stop} 隻走到線上停住再退回：頭過線但身體中段沒過，不計。`);
+      if (r.kinds.meet) tips.push('有兩隻在線旁碰頭停留：停留時不加計，之後越線各計 1 隻次。');
+      if (r.crumbs) tips.push('搬東西的螞蟻照常計數；看不出搬什麼，備註寫「搬運不明物」。');
+      box.innerHTML = `
+        <div class="practice-result ${match ? 'is-match' : ''}" tabindex="-1">
+          <h4>${match ? '判定一致，兩個方向都算對了' : '有出入，對照下面的判定重點再看一次'}</h4>
+          <table class="score-table">
+            <thead><tr><th scope="col">方向</th><th scope="col">標準答案</th><th scope="col">你的紀錄</th><th scope="col">差異</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sw sw-1" aria-hidden="true"></span>方向一 ${icon('right')}</td><td class="num">${r.truth.d1}</td><td class="num">${r.user.d1}</td><td class="${r.user.d1 === r.truth.d1 ? '' : 'is-off'}">${diffText(r.user.d1, r.truth.d1)}</td></tr>
+              <tr><td><span class="sw sw-2" aria-hidden="true"></span>方向二 ${icon('left')}</td><td class="num">${r.truth.d2}</td><td class="num">${r.user.d2}</td><td class="${r.user.d2 === r.truth.d2 ? '' : 'is-off'}">${diffText(r.user.d2, r.truth.d2)}</td></tr>
+            </tbody>
+          </table>
+          ${r.early ? '<p class="field-hint">這一輪是提早核對，標準答案只算到按下核對的那一刻。</p>' : ''}
+          ${tips.length ? `<ul class="tips">${tips.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+          <div class="practice-actions">
+            <button type="button" class="btn btn-ink btn-sm" data-act="start">${icon('reset')} 再練一次</button>
+            <button type="button" class="btn btn-sm" data-act="close">收起結果</button>
+            <button type="button" class="btn btn-sm" data-act="pause" data-loop-toggle>${site.paused ? '播放動畫' : '暫停動畫'}</button>
+          </div>
+        </div>`;
+      const result = $('.practice-result', box);
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    function startPractice(site) {
+      // Only this site is reset; the other two cards keep whatever they were doing.
+      site.paused = false;
+      resetSim(site, 'practice');
+      site.practice = { phase: 'running', user: { d1: 0, d2: 0 }, result: null };
+      renderPractice(site);
+      $(`#frame-${site.id}`).scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    function finishPractice(site, early = false) {
+      const sim = site.sim;
+      const seen = sim.ants.filter(a => sim.t >= a.t0);
+      const kinds = {};
+      seen.forEach(a => { kinds[a.kind] = (kinds[a.kind] || 0) + 1; });
+      site.practice.result = {
+        truth: { ...sim.truth }, user: { ...site.practice.user }, kinds, early,
+        crumbs: seen.filter(a => a.crumb).length
+      };
+      site.practice.phase = 'done';
+      resetSim(site, 'demo');
+      renderPractice(site);
+    }
+
+    // One observation site is on screen at a time, so its stage can be large.
+    function showSite(id) {
+      SITES.forEach(s => { $(`#site-${s.id}`).hidden = s.id !== id; });
+      const radio = $(`#site-tabs input[value="${id}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    function initSites() {
+      $('#sites').innerHTML = SITES.map(siteCardHTML).join('');
+      $('#site-tabs').innerHTML = SITES.map(s => `<label><input type="radio" name="site-tab" value="${s.id}" /><span>觀察點 ${s.id}</span></label>`).join('');
+      $('#site-tabs').addEventListener('change', e => showSite(e.target.value));
+      showSite(SITES[0].id);
+      const observer = 'IntersectionObserver' in window
+        ? new IntersectionObserver(entries => entries.forEach(en => { en.target.__site.onScreen = en.isIntersecting; }), { rootMargin: '80px' })
+        : null;
+
+      SITES.forEach(site => {
+        site.canvas = $(`#canvas-${site.id}`);
+        site.ctx = site.canvas.getContext('2d');
+        site.canvas.__site = site;
+        site.onScreen = !observer;
+        site.w = 600; site.h = 360;
+        site.practice = { phase: 'idle', user: { d1: 0, d2: 0 }, result: null };
+        resetSim(site, 'demo');
+        renderPractice(site);
+        if (observer) observer.observe(site.canvas);
+      });
+
+      // The hero demo shares the stage engine and mirrors its running count into the notebook card.
+      HERO.canvas = $('#canvas-hero');
+      HERO.ctx = HERO.canvas.getContext('2d');
+      HERO.canvas.__site = HERO;
+      HERO.onScreen = !observer;
+      HERO.w = 600; HERO.h = 360;
+      const shown = { d1: -1, d2: -1 };
+      HERO.onTally = truth => {
+        if (truth.d1 !== shown.d1) { shown.d1 = truth.d1; $('#demo-d1').textContent = truth.d1; }
+        if (truth.d2 !== shown.d2) { shown.d2 = truth.d2; $('#demo-d2').textContent = truth.d2; }
+      };
+      resetSim(HERO, 'demo');
+      if (observer) observer.observe(HERO.canvas);
+      $('#demo-toggle').addEventListener('click', e => {
+        HERO.paused = !HERO.paused;
+        e.currentTarget.textContent = HERO.paused ? '播放動畫' : '暫停動畫';
+      });
+
+      // One delegated listener for every card: practice buttons and numbered pins.
+      $('#sites').addEventListener('click', e => {
+        const pin = e.target.closest('[data-pin]');
+        if (pin) {
+          const item = $(`#pin-${pin.dataset.pin}`);
+          item.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+          flash(item);
+          return;
+        }
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const site = SITES.find(s => s.id === btn.closest('.practice').dataset.site);
+        const act = btn.dataset.act;
+        if (act === 'start') startPractice(site);
+        else if (act === 'pause') {
+          site.paused = !site.paused;
+          btn.textContent = site.paused ? '播放動畫' : '暫停動畫';
+        }
+        else if (act === 'check') finishPractice(site, true);
+        else if (act === 'close') {
+          if (site.practice.phase === 'running') resetSim(site, 'demo');
+          site.practice = { phase: 'idle', user: { d1: 0, d2: 0 }, result: null };
+          renderPractice(site);
+        } else if (act === 'inc' || act === 'dec') {
+          const dir = btn.dataset.dir;
+          site.practice.user[dir] = Math.max(0, site.practice.user[dir] + (act === 'inc' ? 1 : -1));
+          $(`#tally-${site.id}-${dir}`).textContent = site.practice.user[dir];
+          if (act === 'inc') buzz(8);
+        }
+      });
+    }
+
+    /**
+     * 4. RECORD PAGE: TIMER, DUAL COUNTER, FORM, SAVED LIST, CSV
+     */
+    const TIMER_TOTAL_MS = 5 * 60 * 1000;
+    const timer = { remaining: TIMER_TOTAL_MS, running: false, speed: 1, lastTick: 0, handle: null, usedDemoSpeed: false };
+    const live = { d1: 0, d2: 0 };
+    let records = [];
+    let wakeLock = null;
+    let audioCtx = null;
+
+    async function holdScreenAwake() {
+      // Keeps the phone screen on during the five minutes, where the browser supports it.
+      try { if ('wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { wakeLock = null; }
+    }
+    function releaseScreen() {
+      try { if (wakeLock) wakeLock.release(); } catch (e) { /* ignore */ }
+      wakeLock = null;
+    }
+    function primeAudio() {
+      try {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return;
+        audioCtx = audioCtx || new Ctor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) { audioCtx = null; }
+    }
+    function beep() {
+      if (!audioCtx) return;
+      try {
+        [0, 0.28, 0.56].forEach(offset => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          const t = audioCtx.currentTime + offset;
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.3, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.22);
+        });
+      } catch (e) { /* ignore */ }
+    }
+
+    function renderTimer() {
+      const secs = Math.ceil(timer.remaining / 1000);
+      const done = timer.remaining === 0;
+      const display = $('#timer-display');
+      display.textContent = `${pad2(Math.floor(secs / 60))}:${pad2(secs % 60)}`;
+      display.classList.toggle('is-done', done);
+      $('#timer-fill').style.transform = `scaleX(${1 - timer.remaining / TIMER_TOTAL_MS})`;
+
+      const started = timer.remaining < TIMER_TOTAL_MS;
+      const toggle = $('#timer-toggle');
+      toggle.disabled = done;
+      toggle.innerHTML = done ? `${icon('check')} 計時完成`
+        : timer.running ? `${icon('pause')} 暫停`
+        : started ? `${icon('play')} 繼續` : `${icon('play')} 開始計時`;
+      $('#timer-status').textContent = done ? '看滿 5 分鐘了，請核對隻次後填入表單'
+        : timer.running ? (timer.speed > 1 ? '計時中（15 倍速展示）' : '計時中')
+        : started ? '已暫停' : '尚未開始';
+    }
+
+    function tickTimer() {
+      // Elapsed time comes from the clock, not from counting ticks, so the timer stays right
+      // even when the phone throttles a background tab or the screen was locked for a while.
+      const now = Date.now();
+      timer.remaining = Math.max(0, timer.remaining - (now - timer.lastTick) * timer.speed);
+      timer.lastTick = now;
+      if (timer.remaining === 0) {
+        stopTimerLoop();
+        buzz([220, 120, 220, 120, 400]);
+        beep();
+        showToast('五分鐘計時完成！請核對雙向隻次並填入表單。', 'success');
+      }
+      renderTimer();
+    }
+
+    function stopTimerLoop() {
+      timer.running = false;
+      clearInterval(timer.handle);
+      timer.handle = null;
+      releaseScreen();
+    }
+
+    function startTimer() {
+      if (timer.running || timer.remaining === 0) return;
+      timer.running = true;
+      timer.lastTick = Date.now();
+      if (timer.speed > 1) timer.usedDemoSpeed = true;
+      timer.handle = setInterval(tickTimer, 200);
+      primeAudio();
+      holdScreenAwake();
+      // Fill in the start time the first time the timer starts for this session.
+      const timeInput = $('#rec-time');
+      if (!timeInput.value && !$('#edit-record-id').value) { timeInput.value = localTime(); saveDraft(); }
+      renderTimer();
+    }
+
+    function pauseTimer() {
+      if (!timer.running) return;
+      tickTimer();
+      stopTimerLoop();
+      renderTimer();
+    }
+
+    let resetArmTimer = null;
+    function renderResetButton(armed) {
+      const btn = $('#timer-reset');
+      btn.classList.toggle('is-armed', armed);
+      btn.innerHTML = armed ? '再按一次確認重設' : `${icon('reset')} 重設`;
+      btn.dataset.armed = armed ? '1' : '';
+    }
+    function requestTimerReset() {
+      const btn = $('#timer-reset');
+      const hasProgress = timer.remaining < TIMER_TOTAL_MS || live.d1 > 0 || live.d2 > 0;
+      // A mis-tap in the field would wipe the whole session, so progress needs a second tap.
+      if (hasProgress && !btn.dataset.armed) {
+        renderResetButton(true);
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(() => renderResetButton(false), 4000);
+        return;
+      }
+      clearTimeout(resetArmTimer);
+      stopTimerLoop();
+      timer.remaining = TIMER_TOTAL_MS;
+      timer.usedDemoSpeed = false;
+      live.d1 = 0; live.d2 = 0;
+      renderLiveCounts();
+      renderResetButton(false);
+      renderTimer();
+      showToast('已重設計時器與雙向計數器');
+    }
+
+    function renderLiveCounts() {
+      $('#live-d1').textContent = live.d1;
+      $('#live-d2').textContent = live.d2;
+    }
+    function adjustLive(dir, delta) {
+      live[dir] = Math.max(0, live[dir] + delta);
+      renderLiveCounts();
+      if (delta > 0) buzz(8);
+    }
+
+    function applyCountsToForm() {
+      const status = $('#rec-status');
+      const finished = timer.remaining === 0;
+      const bothZero = live.d1 === 0 && live.d2 === 0;
+      status.value = finished && bothZero ? '零值紀錄' : '完整5分鐘';
+      syncStatusFields();
+      $('#rec-dir1').value = live.d1;
+      $('#rec-dir2').value = live.d2;
+      clearFieldErrors();
+      saveDraft();
+      const filled = `已填入方向一 ${live.d1}、方向二 ${live.d2}。`;
+      if (timer.usedDemoSpeed) showToast(`${filled}這一輪用過 15 倍速展示，不能當成正式的 5 分鐘紀錄。`, 'error');
+      else if (!finished) showToast(`${filled}計時還沒滿 5 分鐘；如果這一場沒看滿，請把場次狀態改成缺值。`, 'error');
+      else showToast(filled, 'success');
+      const target = $('#count-field-1');
+      target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      flash($('#count-field-1')); flash($('#count-field-2'));
+    }
+
+    /* ----- Form ----- */
+    const DIR_DEFAULTS = Object.fromEntries(SITES.map(s => [s.id, [s.dir1Def, s.dir2Def]]));
+    const KNOWN_DIR_DEFS = Object.values(DIR_DEFAULTS).flat();
+    const DRAFT_FIELDS = {
+      point: 'rec-point', customPoint: 'rec-custom-point', date: 'rec-date', time: 'rec-time', observer: 'rec-observer',
+      weather: 'rec-weather', ground: 'rec-ground', sunlight: 'rec-sunlight', dir1Def: 'rec-dir1-def', dir2Def: 'rec-dir2-def',
+      status: 'rec-status', minutes: 'rec-minutes', dir1: 'rec-dir1', dir2: 'rec-dir2', media: 'rec-media', notes: 'rec-notes'
+    };
+    const isMissingStatus = status => String(status || '').startsWith('缺值');
+
+    function syncCounterDefs() {
+      // A trailing note such as （左→右） moves to the second line as one piece instead of splitting.
+      const defHTML = text => { const m = text.match(/^(.*?)(（[^（）]*）)$/); return m ? `${esc(m[1])}<span class="keep">${esc(m[2])}</span>` : esc(text); };
+      $('#live-def-1').innerHTML = defHTML($('#rec-dir1-def').value.trim());
+      $('#live-def-2').innerHTML = defHTML($('#rec-dir2-def').value.trim());
+    }
+
+    function syncPointFields(changedByUser) {
+      const point = $('#rec-point').value;
+      $('#custom-point-field').hidden = point !== 'NEW';
+      if (changedByUser) {
+        // Swap in this point's direction wording, unless the observer already typed their own.
+        const next = DIR_DEFAULTS[point] || ['', ''];
+        [$('#rec-dir1-def'), $('#rec-dir2-def')].forEach((input, i) => {
+          const current = input.value.trim();
+          if (current === '' || KNOWN_DIR_DEFS.includes(current)) input.value = next[i];
+        });
+      }
+      syncCounterDefs();
+      syncMediaPlaceholder();
+    }
+
+    function syncMediaPlaceholder() {
+      const date = ($('#rec-date').value || localDate()).replace(/-/g, '');
+      const point = $('#rec-point').value === 'NEW' ? 'D' : $('#rec-point').value;
+      $('#rec-media').placeholder = `例如：${date}_Point${point}_01.mp4`;
+    }
+
+    function syncStatusFields() {
+      const status = $('#rec-status').value;
+      const missing = isMissingStatus(status);
+      $('#missing-alert').hidden = !missing;
+      $('#notes-req').hidden = !missing;
+      $('#rec-minutes').value = missing ? '0' : '5';
+      ['rec-dir1', 'rec-dir2'].forEach((id, i) => {
+        const input = $(`#${id}`);
+        input.disabled = missing;
+        $(`#count-field-${i + 1}`).classList.toggle('counts-off', missing);
+        if (missing) input.value = '';
+        else if (status === '零值紀錄') input.value = '0';
+      });
+    }
+
+    function saveDraft() {
+      if ($('#edit-record-id').value) return; // editing a saved record must not overwrite the draft
+      const draft = {};
+      Object.entries(DRAFT_FIELDS).forEach(([key, id]) => { draft[key] = $(`#${id}`).value; });
+      if (store.set(STORAGE_KEY_DRAFT, draft)) $('#draft-badge').textContent = `草稿已儲存 ${localTime()}`;
+      else $('#draft-badge').textContent = '這個瀏覽器無法儲存草稿';
+    }
+
+    function loadDraft() {
+      const draft = store.get(STORAGE_KEY_DRAFT, null);
+      $('#record-form').reset();
+      $('#rec-date').value = localDate();
+      $('#rec-dir1-def').value = DIR_DEFAULTS.A[0];
+      $('#rec-dir2-def').value = DIR_DEFAULTS.A[1];
+      if (draft && typeof draft === 'object') {
+        Object.entries(DRAFT_FIELDS).forEach(([key, id]) => {
+          if (draft[key] !== undefined && draft[key] !== null && draft[key] !== '') $(`#${id}`).value = draft[key];
+        });
+      }
+      const counts = [$('#rec-dir1').value, $('#rec-dir2').value];
+      syncPointFields(false);
+      syncStatusFields();
+      // syncStatusFields() clears or zeroes the counts for some statuses; put typed numbers back for a normal session.
+      if ($('#rec-status').value === '完整5分鐘') { $('#rec-dir1').value = counts[0]; $('#rec-dir2').value = counts[1]; }
+    }
+
+    function clearFieldErrors() {
+      $$('.field-error', $('#record-form')).forEach(p => { p.hidden = true; p.textContent = ''; });
+      $$('[aria-invalid]', $('#record-form')).forEach(el => el.removeAttribute('aria-invalid'));
+    }
+
+    function collectForm() {
+      const val = id => $(`#${id}`).value.trim();
+      const errors = [];
+      const need = (id, message) => { if (!val(id)) errors.push([id, message]); };
+
+      const pointSel = $('#rec-point').value;
+      let point = pointSel;
+      if (pointSel === 'NEW') {
+        point = val('rec-custom-point');
+        if (!point) errors.push(['rec-custom-point', '請輸入新的觀察點編號。']);
+        else if (/^[abc]$/i.test(point)) errors.push(['rec-custom-point', '補測要用新的編號，不能沿用 A、B、C。']);
+      }
+      need('rec-date', '請選擇觀察日期。');
+      need('rec-time', '請填實際開始時間。');
+      need('rec-observer', '請填觀察者代碼。');
+      need('rec-dir1-def', '請寫下方向一怎麼定義。');
+      need('rec-dir2-def', '請寫下方向二怎麼定義。');
+      need('rec-media', '請填影像檔名編號。');
+
+      const status = $('#rec-status').value;
+      const missing = isMissingStatus(status);
+      let dir1 = null, dir2 = null;
+      if (missing) {
+        need('rec-notes', '缺值場次請在備註說明原因，例如視線受阻、蟻路消失。');
+      } else {
+        const parseCount = id => {
+          const raw = val(id);
+          if (raw === '') { errors.push([id, '請填 0 或正整數。']); return null; }
+          const num = Number(raw);
+          if (!Number.isInteger(num) || num < 0) { errors.push([id, '只能填 0 或正整數，不能有小數或負數。']); return null; }
+          return num;
+        };
+        dir1 = parseCount('rec-dir1');
+        dir2 = parseCount('rec-dir2');
+        if (status === '零值紀錄' && dir1 !== null && dir2 !== null && (dir1 !== 0 || dir2 !== 0)) {
+          errors.push(['rec-dir1', '零值紀錄的兩個方向都必須是 0；有螞蟻通過請改選「完整 5 分鐘」。']);
+        }
+      }
+
+      const editId = $('#edit-record-id').value;
+      return {
+        errors,
+        record: {
+          id: editId || `rec_${Date.now()}`,
+          point,
+          date: val('rec-date'), time: val('rec-time'), observer: val('rec-observer'),
+          weather: $('#rec-weather').value, ground: $('#rec-ground').value, sunlight: $('#rec-sunlight').value,
+          dir1Def: val('rec-dir1-def'), dir2Def: val('rec-dir2-def'),
+          dir1, dir2,
+          minutes: missing ? 0 : 5,
+          status, media: val('rec-media'), notes: val('rec-notes')
+        }
+      };
+    }
+
+    function handleSave(event) {
+      event.preventDefault();
+      clearFieldErrors();
+      const { errors, record } = collectForm();
+      if (errors.length) {
+        // Say what is wrong next to the field itself, then move focus to the first one.
+        errors.forEach(([id, message]) => {
+          const input = $(`#${id}`), slot = $(`#err-${id}`);
+          input.setAttribute('aria-invalid', 'true');
+          if (slot && slot.hidden) { slot.textContent = message; slot.hidden = false; }
+        });
+        $(`#${errors[0][0]}`).focus();
+        showToast(`還有 ${errors.length} 個欄位需要修正，已標在欄位下方。`, 'error');
+        return;
+      }
+
+      const editing = !!$('#edit-record-id').value;
+      if (editing) {
+        const index = records.findIndex(r => r.id === record.id);
+        if (index !== -1) records[index] = record; else records.unshift(record);
+      } else {
+        records.unshift(record);
+      }
+      const stored = persistRecords();
+
+      if (editing) {
+        exitEditMode();
+      } else {
+        // Keep what stays the same between sessions (point, date, observer, weather...) and
+        // clear what belongs to one session only, so the next start time is not the old one.
+        ['rec-time', 'rec-dir1', 'rec-dir2', 'rec-media', 'rec-notes'].forEach(id => { $(`#${id}`).value = ''; });
+        $$('.flash', $('#record-form')).forEach(el => el.classList.remove('flash'));
+        $('#rec-status').value = '完整5分鐘';
+        syncStatusFields();
+        saveDraft();
+      }
+      if (stored) showToast(editing ? '已更新這筆觀察紀錄。' : '紀錄已儲存在這台裝置。下一場開始前記得重設計數器。', 'success');
+    }
+
+    function exitEditMode() {
+      $('#edit-record-id').value = '';
+      $('#form-title').textContent = '新增實地觀察紀錄';
+      $('#submit-label').textContent = '儲存本筆調查紀錄';
+      $('#cancel-edit').hidden = true;
+      clearFieldErrors();
+      loadDraft(); // bring back whatever was being typed before the edit started
+    }
+
+    function editRecord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      clearFieldErrors();
+      $('#edit-record-id').value = rec.id;
+      $('#form-title').textContent = `編輯觀察紀錄（觀察點 ${rec.point}）`;
+      $('#submit-label').textContent = '確認修改紀錄';
+      $('#cancel-edit').hidden = false;
+
+      const known = ['A', 'B', 'C'].includes(rec.point);
+      $('#rec-point').value = known ? rec.point : 'NEW';
+      $('#rec-custom-point').value = known ? '' : rec.point;
+      const assign = { 'rec-date': rec.date, 'rec-time': rec.time, 'rec-observer': rec.observer, 'rec-weather': rec.weather,
+        'rec-ground': rec.ground, 'rec-sunlight': rec.sunlight, 'rec-dir1-def': rec.dir1Def, 'rec-dir2-def': rec.dir2Def,
+        'rec-status': rec.status, 'rec-media': rec.media, 'rec-notes': rec.notes };
+      Object.entries(assign).forEach(([fieldId, value]) => { $(`#${fieldId}`).value = value == null ? '' : value; });
+      syncPointFields(false);
+      syncStatusFields();
+      if (!isMissingStatus(rec.status)) {
+        $('#rec-dir1').value = rec.dir1 == null ? '' : rec.dir1;
+        $('#rec-dir2').value = rec.dir2 == null ? '' : rec.dir2;
+      }
+      $('#record-form').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      showToast('已把這筆資料載入表單，修改後按「確認修改紀錄」。');
+    }
+
+    let pendingDeleteId = null;
+    let pendingDeleteTimer = null;
+    function requestDelete(id) {
+      clearTimeout(pendingDeleteTimer);
+      if (pendingDeleteId === id) {
+        records = records.filter(r => r.id !== id);
+        pendingDeleteId = null;
+        if ($('#edit-record-id').value === id) exitEditMode();
+        persistRecords();
+        showToast('已刪除這筆紀錄。');
+        return;
+      }
+      pendingDeleteId = id;
+      renderRecords();
+      pendingDeleteTimer = setTimeout(() => { pendingDeleteId = null; renderRecords(); }, 4000);
+    }
+
+    function loadRecords() {
+      const raw = store.get(STORAGE_KEY_RECORDS, []);
+      records = Array.isArray(raw) ? raw.filter(r => r && typeof r === 'object' && typeof r.status === 'string') : [];
+      renderRecords();
+    }
+
+    function persistRecords() {
+      const ok = store.set(STORAGE_KEY_RECORDS, records);
+      if (!ok) showToast('這個瀏覽器沒辦法把紀錄存下來（空間不足或已停用儲存）。請馬上匯出 CSV 備份！', 'error');
+      renderRecords();
+      return ok;
+    }
+
+    // A rate is only reported for sessions that were watched for the full five minutes.
+    const rateIsValid = r => !isMissingStatus(r.status) && r.dir1 != null && r.dir2 != null && (r.minutes === undefined || Number(r.minutes) === 5);
+    const whenKey = r => `${r.date || ''} ${r.time || ''}`;
+
+    function renderRecords() {
+      $('#saved-count').textContent = records.length;
+      $('#local-count').textContent = records.length;
+      const box = $('#records');
+      if (!records.length) {
+        box.innerHTML = '<p class="empty">還沒有儲存任何場次。完成 5 分鐘計數、填好表單後按「儲存本筆調查紀錄」。</p>';
+        return;
+      }
+      const sorted = records.slice().sort((a, b) => whenKey(b).localeCompare(whenKey(a)));
+      box.innerHTML = sorted.map(rec => {
+        const missing = isMissingStatus(rec.status) || rec.dir1 == null;
+        const total = missing ? null : rec.dir1 + rec.dir2;
+        const rate = rateIsValid(rec) ? `${(total / 5).toFixed(1)} 隻次／分` : '不計通過率';
+        const armed = pendingDeleteId === rec.id;
+        return `
+          <article class="record">
+            <div class="record-main">
+              <div class="record-top">
+                <strong class="record-point">觀察點 ${esc(rec.point)}</strong>
+                <span class="record-when num">${esc(rec.date)} ${esc(rec.time)}</span>
+                <span class="chip ${missing ? 'chip-na' : 'chip-ok'}">${esc(rec.status)}</span>
+              </div>
+              ${missing
+                ? '<p class="record-line"><strong>缺值留空</strong>，不計通過率</p>'
+                : `<dl class="figs">
+                    <div><dt>方向一</dt><dd class="num">${esc(rec.dir1)}</dd></div>
+                    <div><dt>方向二</dt><dd class="num">${esc(rec.dir2)}</dd></div>
+                    <div><dt>合計</dt><dd class="num">${total}</dd></div>
+                    <div><dt>通過率</dt><dd>${rate}</dd></div>
+                  </dl>`}
+              <dl class="record-meta">
+                <div><dt>觀察者</dt><dd>${esc(rec.observer)}</dd></div>
+                <div><dt>影像</dt><dd>${esc(rec.media)}</dd></div>
+                ${rec.notes ? `<div><dt>備註</dt><dd>${esc(rec.notes)}</dd></div>` : ''}
+              </dl>
+            </div>
+            <div class="record-actions">
+              <button type="button" class="btn btn-sm" data-edit="${esc(rec.id)}">編輯</button>
+              <button type="button" class="btn btn-sm ${armed ? 'is-armed' : ''}" data-delete="${esc(rec.id)}">${armed ? '再按一次確認刪除' : '刪除'}</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function exportCSV() {
+      if (!records.length) { showToast('目前沒有可以匯出的紀錄，請先新增資料。', 'error'); return; }
+      const headers = [
+        '觀察點編號', '觀察日期', '實際開始時間', '觀察者代碼',
+        '天氣', '地表狀況', '日照情況',
+        '方向一定義', '方向二定義',
+        '方向一隻次', '方向二隻次', '總通過隻次(5分鐘)', '每分鐘通過率(隻次/分鐘)',
+        '有效分鐘數', '場次狀態', '影像檔名編號', '現場觀察與搬運備註'
+      ];
+      const cell = value => {
+        if (value === null || value === undefined) return '""';
+        let text = String(value);
+        // A typed note that starts like a formula would be run by Excel or Google Sheets; keep it as text.
+        if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+        return `"${text.replace(/"/g, '""')}"`;
+      };
+      const pointOrder = p => ['A', 'B', 'C'].includes(p) ? `0${p}` : `1${p}`;
+      const sorted = records.slice().sort((a, b) =>
+        pointOrder(a.point).localeCompare(pointOrder(b.point)) || whenKey(a).localeCompare(whenKey(b)));
+      const rows = sorted.map(r => {
+        const missing = isMissingStatus(r.status) || r.dir1 == null;
+        const total = missing ? '' : r.dir1 + r.dir2;
+        const rate = rateIsValid(r) ? ((r.dir1 + r.dir2) / 5).toFixed(2) : '';
+        return [
+          r.point, r.date, r.time, r.observer, r.weather, r.ground, r.sunlight, r.dir1Def, r.dir2Def,
+          missing ? '' : r.dir1, missing ? '' : r.dir2, total, rate, r.minutes, r.status, r.media, r.notes
+        ].map(cell).join(',');
+      });
+      // UTF-8 BOM so Excel opens Traditional Chinese correctly.
+      const csv = '﻿' + [headers.map(cell).join(','), ...rows].join('\r\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `淡江校園螞蟻路線觀察紀錄_${localDate()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      // Revoking straight away can cancel the download in Safari.
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(`已匯出 ${records.length} 筆觀察紀錄。`, 'success');
+    }
+
+    function initRecorder() {
+      $('#timer-toggle').addEventListener('click', () => (timer.running ? pauseTimer() : startTimer()));
+      $('#timer-reset').addEventListener('click', requestTimerReset);
+      $('#speed-toggle').addEventListener('change', e => {
+        if (timer.running) tickTimer(); // settle the time so far at the old speed
+        timer.speed = e.target.checked ? 15 : 1;
+        if (timer.running && timer.speed > 1) timer.usedDemoSpeed = true;
+        renderTimer();
+        showToast(timer.speed > 1 ? '已開啟 15 倍速，只適合課堂展示，不能用在正式紀錄。' : '已切回正常速度。');
+      });
+      $('.counters').addEventListener('click', e => {
+        const btn = e.target.closest('[data-count]');
+        if (btn) adjustLive(btn.dataset.count, Number(btn.dataset.delta));
+      });
+      $('#apply-counts').addEventListener('click', applyCountsToForm);
+      // The timer catches up, and the screen lock is re-acquired, when the page comes back to the front.
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && timer.running) { tickTimer(); if (timer.running) holdScreenAwake(); }
+      });
+      // Keyboard shortcut for reviewing video on a laptop: 1 and 2 add one to each direction.
+      document.addEventListener('keydown', e => {
+        if (currentView !== 'record' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target.closest('input, select, textarea, [contenteditable]')) return;
+        if (e.key === '1') adjustLive('d1', 1);
+        else if (e.key === '2') adjustLive('d2', 1);
+      });
+
+      const form = $('#record-form');
+      form.addEventListener('submit', handleSave);
+      form.addEventListener('input', e => {
+        if (e.target.id === 'rec-dir1-def' || e.target.id === 'rec-dir2-def') syncCounterDefs();
+        if (e.target.id === 'rec-date') syncMediaPlaceholder();
+        const slot = $(`#err-${e.target.id}`);
+        if (slot) { slot.hidden = true; e.target.removeAttribute('aria-invalid'); }
+        saveDraft();
+      });
+      $('#rec-point').addEventListener('change', () => { syncPointFields(true); saveDraft(); });
+      $('#rec-status').addEventListener('change', () => { syncStatusFields(); saveDraft(); });
+      $('#quick-note').addEventListener('click', () => {
+        const notes = $('#rec-notes');
+        const current = notes.value.trim();
+        notes.value = current ? `${current}；搬運不明物` : '搬運不明物';
+        saveDraft();
+      });
+      $('#cancel-edit').addEventListener('click', exitEditMode);
+      $('#export-csv').addEventListener('click', exportCSV);
+      $('#records').addEventListener('click', e => {
+        const edit = e.target.closest('[data-edit]');
+        const del = e.target.closest('[data-delete]');
+        if (edit) editRecord(edit.dataset.edit);
+        else if (del) requestDelete(del.dataset.delete);
+      });
+
+      renderTimer();
+      renderResetButton(false);
+      renderLiveCounts();
+      loadDraft();
+      loadRecords();
+    }
+
+    /**
+     * 5. RESULTS PAGE: DATASET SWITCH, GROUPED CHART, TABLE
+     */
+    // Example data for the results page (clearly marked as an example, per proposal chapters 3 and 5).
+    const SAMPLE_RESULTS = [
+      { point: 'A', session: '第1次', date: '範例日期 1', dir1: 18, dir2: 12, status: '完整5分鐘', notes: '天氣晴，見 2 隻搬運不明物，1 隻折返計 2 次' },
+      { point: 'A', session: '第2次', date: '範例日期 2', dir1: 14, dir2: 16, status: '完整5分鐘', notes: '多雲微風，雙向流量穩定' },
+      { point: 'A', session: '第3次', date: '範例日期 3', dir1: 21, dir2: 14, status: '完整5分鐘', notes: '樹蔭遮蔽，無明顯干擾' },
+      { point: 'B', session: '第1次', date: '範例日期 1', dir1: 9, dir2: 11, status: '完整5分鐘', notes: '沿磚縫移動，3 隻沿線走動未越線未計' },
+      { point: 'B', session: '第2次', date: '範例日期 2', dir1: null, dir2: null, status: '缺值-視線受阻', notes: '缺值原因：落葉與清掃人員經過遮擋鏡頭，不予推算' },
+      { point: 'B', session: '第3次', date: '範例日期 3', dir1: 12, dir2: 8, status: '完整5分鐘', notes: '地表微濕，正常完成 5 分鐘錄影核對' },
+      { point: 'C', session: '第1次', date: '範例日期 1', dir1: 6, dir2: 4, status: '完整5分鐘', notes: '建築陰影處，偶有兩蟻在線上短暫停留' },
+      { point: 'C', session: '第2次', date: '範例日期 2', dir1: 4, dir2: 6, status: '完整5分鐘', notes: '走廊乾燥，通行順暢' },
+      { point: 'C', session: '第3次', date: '範例日期 3', dir1: 0, dir2: 0, status: '零值紀錄', notes: '觀察線清晰且看滿 5 分鐘無螞蟻通過，如實記為 0' }
+    ];
+    let datasetSource = 'sample';
+
+    function buildGroups() {
+      const rows = datasetSource === 'sample'
+        ? SAMPLE_RESULTS.map(r => ({
+            point: r.point, label: r.session, sub: '', when: r.date, order: r.session,
+            dir1: r.dir1, dir2: r.dir2, status: r.status, notes: r.notes,
+            missing: isMissingStatus(r.status) || r.dir1 == null, rateOk: !isMissingStatus(r.status) && r.dir1 != null
+          }))
+        : records.map(r => ({
+            point: String(r.point), label: '', sub: String(r.date || '').slice(5).replace('-', '/'), when: whenKey(r), order: whenKey(r),
+            dir1: r.dir1, dir2: r.dir2, status: r.status, notes: r.notes || '沒有備註',
+            missing: isMissingStatus(r.status) || r.dir1 == null, rateOk: rateIsValid(r)
+          }));
+      // Group by observation point (A, B, C first), then order each point's sessions by time.
+      const map = new Map();
+      rows.forEach(r => { if (!map.has(r.point)) map.set(r.point, []); map.get(r.point).push(r); });
+      const rank = p => ['A', 'B', 'C'].includes(p) ? `0${p}` : `1${p}`;
+      return Array.from(map.keys()).sort((a, b) => rank(a).localeCompare(rank(b))).map(point => {
+        const list = map.get(point).sort((a, b) => a.order.localeCompare(b.order));
+        list.forEach((r, i) => { if (!r.label) r.label = `第${i + 1}次`; });
+        return { point, rows: list };
+      });
+    }
+
+    function niceMax(value) {
+      const steps = [10, 20, 25, 40, 50, 60, 80, 100, 150, 200, 250, 400, 500, 1000];
+      return steps.find(s => s >= value) || Math.ceil(value / 500) * 500;
+    }
+
+    function renderChart(groups) {
+      const box = $('#chart');
+      const rows = groups.flatMap(g => g.rows);
+      if (!rows.length) { box.innerHTML = '<p class="empty">還沒有可以畫圖的場次。</p>'; $('#chart-hint').hidden = true; return; }
+
+      const hasSub = rows.some(r => r.sub);
+      const n = rows.length, G = groups.length;
+      const avail = Math.max(280, box.clientWidth || 640);
+      // Phones get a tighter frame and one-digit session labels so the nine sample bars fit without scrolling.
+      const compact = avail < 480;
+      const L = compact ? 30 : 44, R = compact ? 6 : 12, T = 30, B = hasSub ? 78 : 62, groupGap = compact ? 10 : 22;
+      const plotH = avail >= 720 ? 320 : 220;
+      const slot = clamp((avail - L - R - groupGap * (G - 1)) / n, compact && !hasSub ? 30 : 40, 132);
+      const W = Math.round(L + R + slot * n + groupGap * (G - 1));
+      const H = T + plotH + B;
+      const barW = clamp(slot * 0.42, 16, 40);
+      const shortLabel = label => compact ? String(label).replace(/^第\s*(\d+)\s*次$/, '$1') : label;
+      const base = T + plotH;
+      const f = v => Math.round(v * 10) / 10;
+
+      const maxTotal = Math.max(10, ...rows.filter(r => !r.missing).map(r => r.dir1 + r.dir2));
+      const yMax = niceMax(maxTotal * 1.08); // one shared scale for every bar, with room for the total label
+      const y = v => base - (v / yMax) * plotH;
+
+      let svg = `<text class="tick" x="0" y="13">隻次／5 分鐘</text>`;
+      for (let i = 0; i <= 5; i++) {
+        const v = yMax / 5 * i;
+        svg += `<line class="${i === 0 ? 'axis' : 'grid'}" x1="${L}" x2="${W - R}" y1="${f(y(v))}" y2="${f(y(v))}"/>`;
+        svg += `<text class="tick" x="${L - 8}" y="${f(y(v) + 4)}" text-anchor="end">${v}</text>`;
+      }
+
+      const topRounded = (cls, x, yTop, w, h) => {
+        const r = Math.min(2, h, w / 2);
+        return `<path class="${cls}" d="M${f(x)},${f(yTop + h)} V${f(yTop + r)} Q${f(x)},${f(yTop)} ${f(x + r)},${f(yTop)} H${f(x + w - r)} Q${f(x + w)},${f(yTop)} ${f(x + w)},${f(yTop + r)} V${f(yTop + h)} Z"/>`;
+      };
+
+      let x = L;
+      groups.forEach(group => {
+        const groupStart = x;
+        group.rows.forEach(r => {
+          const cx = x + slot / 2, bx = cx - barW / 2;
+          svg += '<g>';
+          if (r.missing) {
+            // Missing session: a short dashed marker on the baseline, never a bar and never zero.
+            svg += `<title>觀察點 ${esc(r.point)} ${esc(r.label)}：${esc(r.status)}，留空不推算</title>`;
+            svg += `<rect class="na-box" x="${f(bx)}" y="${base - 26}" width="${f(barW)}" height="26" rx="2"/>`;
+            svg += `<text class="na-text" x="${f(cx)}" y="${base - 34}" text-anchor="middle">缺值</text>`;
+          } else {
+            const total = r.dir1 + r.dir2;
+            svg += `<title>觀察點 ${esc(r.point)} ${esc(r.label)}：方向一 ${r.dir1}、方向二 ${r.dir2}、合計 ${total} 隻次</title>`;
+            if (total === 0) {
+              svg += `<line class="zero" x1="${f(bx)}" x2="${f(bx + barW)}" y1="${base - 1.5}" y2="${base - 1.5}"/>`;
+              svg += `<text class="val" x="${f(cx)}" y="${base - 9}" text-anchor="middle">0</text>`;
+            } else {
+              const h1 = (r.dir1 / yMax) * plotH, h2 = (r.dir2 / yMax) * plotH;
+              const y1 = base - h1, y2 = y1 - h2;
+              if (r.dir1 > 0) svg += r.dir2 > 0 ? `<rect class="d1" x="${f(bx)}" y="${f(y1)}" width="${f(barW)}" height="${f(h1)}"/>` : topRounded('d1', bx, y1, barW, h1);
+              if (r.dir2 > 0) svg += topRounded('d2', bx, y2, barW, h2);
+              if (r.dir1 > 0 && r.dir2 > 0) svg += `<line class="seam" x1="${f(bx)}" x2="${f(bx + barW)}" y1="${f(y1)}" y2="${f(y1)}"/>`;
+              if (barW >= 20 && h1 >= 18) svg += `<text class="in in1" x="${f(cx)}" y="${f(y1 + h1 / 2 + 4)}" text-anchor="middle">${r.dir1}</text>`;
+              if (barW >= 20 && h2 >= 18) svg += `<text class="in in2" x="${f(cx)}" y="${f(y2 + h2 / 2 + 4)}" text-anchor="middle">${r.dir2}</text>`;
+              svg += `<text class="val" x="${f(cx)}" y="${f(y2 - 7)}" text-anchor="middle">${total}</text>`;
+            }
+          }
+          svg += `<text class="xl" x="${f(cx)}" y="${base + 19}" text-anchor="middle">${esc(shortLabel(r.label))}</text>`;
+          if (r.sub) svg += `<text class="xs" x="${f(cx)}" y="${base + 35}" text-anchor="middle">${esc(r.sub)}</text>`;
+          svg += '</g>';
+          x += slot;
+        });
+        const lineY = base + (hasSub ? 46 : 30);
+        const label = group.point.length > 6 ? `${group.point.slice(0, 6)}…` : group.point;
+        svg += `<line class="gline" x1="${f(groupStart + 6)}" x2="${f(x - 6)}" y1="${lineY}" y2="${lineY}"/>`;
+        svg += `<text class="gl" x="${f((groupStart + x) / 2)}" y="${lineY + 19}" text-anchor="middle">觀察點 ${esc(label)}</text>`;
+        x += groupGap;
+      });
+
+      const validCount = rows.filter(r => !r.missing).length;
+      box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="各場次總通過隻次長條圖，共 ${n} 場，其中 ${validCount} 場有數值。詳細數字見下方表格。">${svg}</svg>`;
+
+      // Tell the reader what the bare digits are, and when part of the chart is off screen.
+      const hint = $('#chart-hint');
+      const scrolls = box.scrollWidth > box.clientWidth + 1;
+      const notes = [];
+      if (compact && rows.some(r => shortLabel(r.label) !== r.label)) notes.push('長條下方的數字是第幾次觀察。');
+      if (scrolls) notes.push('圖表比畫面寬，可以左右滑動。');
+      hint.textContent = notes.join('');
+      hint.hidden = !notes.length;
+      if (scrolls) { box.tabIndex = 0; box.setAttribute('role', 'region'); box.setAttribute('aria-label', '長條圖，可左右捲動'); }
+      else { box.removeAttribute('tabindex'); box.removeAttribute('role'); box.removeAttribute('aria-label'); }
+    }
+
+    function renderTable(groups) {
+      const body = $('#results-body');
+      const rows = groups.flatMap(g => g.rows);
+      if (!rows.length) { body.innerHTML = '<tr role="row"><td role="cell" colspan="6">還沒有場次。</td></tr>'; return; }
+      body.innerHTML = rows.map(r => {
+        const total = r.missing ? null : r.dir1 + r.dir2;
+        return `
+          <tr role="row" class="${r.missing ? 'is-missing' : ''}">
+            <th scope="row" role="rowheader">觀察點 ${esc(r.point)}<small>${esc(r.label)}　${esc(r.when)}</small></th>
+            <td role="cell" class="n" data-label="方向一">${r.missing ? 'NA' : esc(r.dir1)}</td>
+            <td role="cell" class="n" data-label="方向二">${r.missing ? 'NA' : esc(r.dir2)}</td>
+            <td role="cell" class="n" data-label="總隻次">${r.missing ? 'NA' : total}</td>
+            <td role="cell" class="n" data-label="通過率">${r.rateOk ? (total / 5).toFixed(1) : '不推算'}</td>
+            <td role="cell"><span class="chip ${r.missing ? 'chip-na' : 'chip-ok'}">${esc(r.status)}</span><span class="note">${esc(r.notes)}</span></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderResults() {
+      const localRadio = $('input[name="dataset"][value="local"]');
+      localRadio.disabled = records.length === 0;
+      if (datasetSource === 'local' && records.length === 0) datasetSource = 'sample';
+      $(`input[name="dataset"][value="${datasetSource}"]`).checked = true;
+
+      const note = $('#dataset-note');
+      if (datasetSource === 'sample') {
+        note.className = 'notice notice-amber';
+        note.innerHTML = '<strong>這是範例展示資料，不是實測結果。</strong>正式調查後，在「現場紀錄」儲存場次，再切到「本機紀錄」就能看到自己的資料。';
+      } else {
+        note.className = 'notice notice-forest';
+        note.innerHTML = '<strong>這是這台裝置上儲存的實地紀錄。</strong>換一台裝置看不到這些資料，彙整請用 CSV。';
+      }
+
+      const groups = buildGroups();
+      const rows = groups.flatMap(g => g.rows);
+      const missing = rows.filter(r => r.missing).length;
+      const zero = rows.filter(r => !r.missing && r.dir1 + r.dir2 === 0).length;
+      $('#summary-line').textContent = rows.length
+        ? `共 ${rows.length} 場：${rows.length - missing} 場有數值${zero ? `（其中 ${zero} 場零值）` : ''}、${missing} 場缺值。`
+        : '';
+      $('#table-title').textContent = `${rows.length} 場觀察數據明細與每分鐘通過率`;
+      renderChart(groups);
+      renderTable(groups);
+    }
+
+    function initResults() {
+      $$('input[name="dataset"]').forEach(radio => radio.addEventListener('change', () => {
+        datasetSource = radio.value;
+        renderResults();
+      }));
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (currentView === 'results') renderResults(); }, 150);
+      });
+    }
+
+    /**
+     * 6. QUIZ PAGE
+     */
+    // Six questions (aligned with proposal chapter 6). `review` says where to send a learner who got it wrong.
+    const QUIZ = [
+      {
+        id: 1, topic: '1. 觀察線位置與地標用途',
+        review: { href: '#site-A', label: '回到觀察點 A 互動卡複習' },
+        question: '在淡江校園設定「假想觀察線」進行螞蟻計數時，下列哪一種做法符合企劃書的規範？',
+        options: [
+          '用粉筆在地上畫一條明顯的白線，讓每次觀察都看得清楚',
+          '在蟻路上橫放一根小樹枝，當作每次計數的過線基準',
+          '利用磁磚接縫等固定地標，只在照片上標線與箭頭',
+          '每次都挑當天螞蟻最多的地方，重新設定一條觀察線'
+        ],
+        correct: 2,
+        explanation: '為了不干擾蟻路與校園環境，現場不畫線、不放障礙物，而是利用磁磚接縫、石塊邊緣等固定地標，只在照片上標記假想觀察線與方向箭頭，確保不同日期能在同一位置比較。'
+      },
+      {
+        id: 2, topic: '2. 越線判定規則',
+        review: { href: '#site-C', label: '回到觀察點 C 互動卡，看「停在線上」的示範' },
+        question: '觀察影片時，一隻螞蟻走到假想觀察線正上方停下來休息 3 秒，接著又退回原本那一側沒有跨過去。這隻螞蟻應該計為幾隻次？',
+        options: [
+          '0 隻次（身體中段沒有越過觀察線，不計）',
+          '1 隻次（觸角已經伸過紅線，就算通過一次）',
+          '2 隻次（走到線上算一次，退回去再算一次）',
+          '0.5 隻次（先算半次通過，最後再四捨五入）'
+        ],
+        correct: 0,
+        explanation: '計數標準是以「螞蟻身體中段（胸部）越過觀察線」為一次。停在線上不動、觸角伸過線或沿線走動但未越線者，皆不計入（0 隻次）。'
+      },
+      {
+        id: 3, topic: '3. 折返計數規則',
+        review: { href: '#site-A', label: '回到觀察點 A 互動卡，看「折返」的示範' },
+        question: '在 5 分鐘觀察期間，你清楚看見同一隻搬運碎屑的螞蟻先從方向一越過觀察線，10 秒後又從方向二折返再次越過觀察線。請問該如何記錄？',
+        options: [
+          '因為是同一隻螞蟻，只能算 1 隻次，折返的那一次要從紀錄扣除',
+          '兩個方向各記 1 隻次，共 2 隻次，但不代表有兩隻螞蟻',
+          '這隻螞蟻來回走動代表迷路了，整場紀錄必須作廢重測',
+          '兩個方向都照記，最後把總隻次除以 2，消除折返的誤差'
+        ],
+        correct: 1,
+        explanation: '同一隻螞蟻折返再越線仍須依方向分別計入（共 2 隻次）。也正因如此，我們在報告中會特別強調「通過隻次不等於不同螞蟻的隻數」。'
+      },
+      {
+        id: 4, topic: '4. 數量與資料解釋範圍',
+        review: { href: '#limits', label: '到調查結果頁看「科學解釋範圍與推論限制」' },
+        question: '假設觀察點 A 在 5 分鐘內總共記錄到 30 隻次通過，根據本專題的科學解釋原則，下列哪一項推論是「合理且有證據支持」的？',
+        options: [
+          '觀察點 A 的地下巢穴裡，這段時間總共住著大約 30 隻工蟻',
+          '方向一的 18 隻次，代表有 18 隻不同的螞蟻正要出門上班找食物',
+          'A、B、C 三個觀察點的螞蟻，一定分別屬於三個互不往來的蟻群',
+          '這 5 分鐘內，觀察點 A 記到 30 隻次，平均每分鐘 6 隻次'
+        ],
+        correct: 3,
+        explanation: '由於隻次包含同一隻螞蟻往返重複計數，且我們不直接把方向解釋為上班或找食物、也不預設三點為不同蟻群，因此最嚴謹的說法是如實描述該指定時段的通過隻次與每分鐘通過率。'
+      },
+      {
+        id: 5, topic: '5. 圖表判讀與通過率計算',
+        review: { href: '#site-B', label: '回到觀察點 B 互動卡，看「缺值不可推算」的標記' },
+        question: '某場次完整觀察 5 分鐘，方向一為 18 隻次、方向二為 12 隻次；另一場次因突發施工視線受阻，只看了 2 分鐘就中斷（看到 10 隻次）。請問這兩場的「每分鐘通過率」應如何處理？',
+        options: [
+          '第一場 6 隻次/分鐘；第二場用 10 ÷ 2 推算為 5 隻次/分鐘',
+          '第一場 6 隻次/分鐘；第二場記為缺值並寫原因，不按比例推算',
+          '第一場 30 隻次/分鐘；第二場沒看滿，所以記為 0 隻次/分鐘',
+          '兩場的觀察時間不一樣，無法比較，都要從結果表格中刪除'
+        ],
+        correct: 1,
+        explanation: '完整 5 分鐘場次的每分鐘通過率為「總隻次 ÷ 5」（30 ÷ 5 = 6 隻次/分鐘）。未看滿 5 分鐘或視線受阻的場次必須記為「缺值」並如實交代原因，絕不能按較短時間比例推算或畫成 0。'
+      },
+      {
+        id: 6, topic: '6. 友善觀察原則',
+        review: { href: '#rules', label: '回到首頁看「友善觀察五大守則」' },
+        question: '同學帶著手機到現場掃描 QR Code 體驗觀察活動時，發現當下觀察線上剛好沒有螞蟻經過，此時應該怎麼做？',
+        options: [
+          '滴幾滴含糖飲料在觀察線旁，把螞蟻吸引過來練習計數',
+          '用樹枝把旁邊草叢裡的螞蟻，輕輕撥到觀察線上再計數',
+          '不餵食也不干擾蟻路，改用首頁「練習計數」模擬動畫',
+          '翻開旁邊的石頭找出蟻巢位置，等螞蟻出來再開始計數'
+        ],
+        correct: 2,
+        explanation: '友善觀察五大守則要求全程不餵食、不捕捉、不挖巢翻石、不碰觸阻斷蟻路。現場沒有螞蟻經過時，改用教材首頁三張觀察卡的「練習計數」模擬動畫練習即可。'
+      }
+    ];
+    const LETTERS = 'ABCD';
+    let quiz = { answers: {}, submitted: {} };
+
+    function questionHTML(q) {
+      const picked = quiz.answers[q.id];
+      const done = !!quiz.submitted[q.id];
+      const right = done && picked === q.correct;
+      const options = q.options.map((text, i) => {
+        const classes = ['opt'];
+        let tag = '';
+        if (done && i === q.correct) { classes.push('is-answer'); tag = `<span class="opt-tag">${icon('check')} 正確答案</span>`; }
+        else if (done && i === picked) { classes.push('is-mistake'); tag = `<span class="opt-tag">${icon('x')} 你的選擇</span>`; }
+        else if (!done && i === picked) classes.push('is-picked');
+        return `
+          <label class="${classes.join(' ')}">
+            <input type="radio" name="q-${q.id}" value="${i}" ${i === picked ? 'checked' : ''} />
+            <span class="opt-letter" aria-hidden="true">${LETTERS[i]}</span>
+            <span>${esc(text)}</span>
+            ${tag}
+          </label>`;
+      }).join('');
+      const footer = done
+        ? `<div class="q-feedback" id="q-fb-${q.id}" tabindex="-1">
+             <p class="q-verdict">${icon(right ? 'check' : 'x')} ${right ? '答對了，得 1 分。' : `答錯了，正確答案是 ${LETTERS[q.correct]}。`}</p>
+             <p>${esc(q.explanation)}</p>
+             ${right ? '' : `<p><a class="text-link" href="${q.review.href}">${esc(q.review.label)}</a></p>`}
+           </div>`
+        : `<div class="q-actions">
+             <button type="button" class="btn btn-ink" data-submit="${q.id}">確認答案</button>
+             <p class="field-error" id="q-err-${q.id}" hidden>請先選一個選項，再按確認答案。</p>
+           </div>`;
+      return `
+        <article class="q ${done ? (right ? 'is-right' : 'is-wrong') : ''}" id="q-${q.id}">
+          <div class="q-head">
+            <h3>${esc(q.topic)}</h3>
+            <span class="q-state">${done ? (right ? '答對 +1 分' : '答錯 0 分') : '尚未作答'}</span>
+          </div>
+          <fieldset ${done ? 'disabled' : ''}>
+            <legend>${esc(q.question)}</legend>
+            <div class="opts">${options}</div>
+          </fieldset>
+          ${footer}
+        </article>`;
+    }
+
+    function renderScoreboard(announce) {
+      const total = QUIZ.length;
+      const answered = QUIZ.filter(q => quiz.submitted[q.id]);
+      const wrong = answered.filter(q => quiz.answers[q.id] !== q.correct);
+      const score = answered.length - wrong.length;
+      $('#quiz-progress').textContent = answered.length;
+      $('#quiz-score').textContent = score;
+      $('#quiz-bar').style.transform = `scaleX(${answered.length / total})`;
+
+      const summary = $('#quiz-summary');
+      if (answered.length < total) { summary.hidden = true; return; }
+      const message = score === total
+        ? '太棒了！你已完全掌握淡江校園螞蟻路線的假想觀察線判定、折返計數與友善觀察原則！'
+        : score >= 4
+          ? '表現很不錯！你已理解大部分觀察規則，建議依下面的錯題連結再複習一次細節。'
+          : '感謝完成挑戰！建議先回到首頁觀察卡體驗「練習計數」，熟悉越線與缺值規則後再重新測驗。';
+      summary.innerHTML = `
+        <div class="entry-head"><h2>測驗完成</h2></div>
+        <div class="summary-body">
+          <p class="summary-score">你的總分 <b>${score} / ${total}</b> 分</p>
+          <p>${message}</p>
+          ${wrong.length ? `<ul>${wrong.map(q => `<li>第 ${q.id} 題：<a href="${q.review.href}">${esc(q.review.label)}</a></li>`).join('')}</ul>` : ''}
+          ${reportHTML(score, total)}
+          <div><button type="button" class="btn" data-quiz-reset>清除答案，重新測驗</button></div>
+        </div>`;
+      summary.hidden = false;
+      if (announce) {
+        // The summary sits right under the last question, and focus moves to it so it cannot be missed.
+        summary.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        summary.focus({ preventScroll: true });
+      }
+    }
+
+    // The report block: a link to the course form with the score and the number of saved sessions filled in.
+    // Names and student numbers are typed in the form itself, so nothing personal travels in the link.
+    function reportHTML(score, total) {
+      if (!/^https:\/\/docs\.google\.com\/forms\//.test(REPORT_FORM_LINK)) return '';
+      const href = REPORT_FORM_LINK
+        .replace('SCORE', encodeURIComponent(`${score}/${total}`))
+        .replace('RECORDS', String(records.length));
+      const opened = store.get(STORAGE_KEY_REPORT, null);
+      return `
+        <div class="report">
+          <h3>回報完成</h3>
+          <p>按下面的按鈕會打開課程的 Google 表單，並帶入測驗 ${score} / ${total} 分、已儲存 ${records.length} 場觀察紀錄。在表單填好姓名和學號、按送出，才算完成回報。</p>
+          <div><a class="btn btn-primary" href="${esc(href)}" target="_blank" rel="noopener" data-report>打開回報表單</a></div>
+          ${opened && opened.when ? `<p class="report-note">你在 ${esc(opened.when)} 開過回報表單。不確定有沒有送出的話，可以再回報一次。</p>` : ''}
+        </div>`;
+    }
+
+    function renderQuiz() {
+      $('#quiz-list').innerHTML = QUIZ.map(questionHTML).join('');
+      renderScoreboard(false);
+    }
+
+    function resetQuiz() {
+      quiz = { answers: {}, submitted: {} };
+      store.remove(STORAGE_KEY_QUIZ);
+      renderQuiz();
+      $('#view-quiz').scrollIntoView({ block: 'start' });
+      showToast('已清除舊答案與分數，可以重新開始測驗。');
+    }
+
+    function initQuiz() {
+      // Remember that the report form was opened, so the summary can say so on the next visit.
+      $('#quiz-summary').addEventListener('click', e => {
+        if (!e.target.closest('[data-report]')) return;
+        const now = new Date();
+        store.set(STORAGE_KEY_REPORT, { when: `${now.getMonth() + 1}/${now.getDate()} ${pad2(now.getHours())}:${pad2(now.getMinutes())}` });
+        setTimeout(() => renderScoreboard(false), 0);
+      });
+      const saved = store.get(STORAGE_KEY_QUIZ, null);
+      if (saved && typeof saved === 'object' && saved.answers && saved.submitted) quiz = { answers: saved.answers, submitted: saved.submitted };
+      renderQuiz();
+
+      const list = $('#quiz-list');
+      list.addEventListener('change', e => {
+        if (e.target.type !== 'radio') return;
+        const id = Number(e.target.name.slice(2));
+        if (quiz.submitted[id]) return;
+        quiz.answers[id] = Number(e.target.value);
+        // Selecting only restyles this question; nothing is re-rendered, so keyboard focus stays put.
+        $$('.opt', e.target.closest('.opts')).forEach(label => label.classList.toggle('is-picked', label.contains(e.target)));
+        const err = $(`#q-err-${id}`);
+        if (err) err.hidden = true;
+        store.set(STORAGE_KEY_QUIZ, quiz);
+      });
+      list.addEventListener('click', e => {
+        const btn = e.target.closest('[data-submit]');
+        if (!btn) return;
+        const id = Number(btn.dataset.submit);
+        if (quiz.submitted[id]) return; // each question is scored once
+        if (quiz.answers[id] === undefined) { $(`#q-err-${id}`).hidden = false; return; }
+        quiz.submitted[id] = true;
+        store.set(STORAGE_KEY_QUIZ, quiz);
+        const q = QUIZ.find(item => item.id === id);
+        $(`#q-${id}`).outerHTML = questionHTML(q);
+        const allDone = QUIZ.every(item => quiz.submitted[item.id]);
+        renderScoreboard(allDone);
+        if (!allDone) $(`#q-fb-${id}`).focus({ preventScroll: true });
+      });
+      $('#quiz-reset').addEventListener('click', resetQuiz);
+      $('#quiz-summary').addEventListener('click', e => { if (e.target.closest('[data-quiz-reset]')) resetQuiz(); });
+    }
+
+    /**
+     * 7. START
+     * Runs as soon as the HTML is parsed; it does not wait for fonts or any other download.
+     */
+    function init() {
+      initSites();
+      initRecorder();
+      initResults();
+      initQuiz();
+      route(true);
+      requestAnimationFrame(frame);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>
