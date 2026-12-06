@@ -843,7 +843,7 @@
 
               <div class="form-grid">
                 <div class="field" id="geo-field">
-                  <p class="field-label">GPS 定位，儲存時記下當時的位置</p>
+                  <p class="field-label">GPS 定位：手機詢問時請按「允許」，儲存時會記下當時的位置。沒有允許的話，我們就不知道你在哪裡觀察。</p>
                   <div class="geo-box">
                     <output id="geo-text" aria-live="polite">尚未定位</output>
                     <button type="button" class="btn btn-sm" id="geo-refresh">取得定位</button>
@@ -2726,8 +2726,8 @@
 
     /* ----- GPS ----- */
     const GEO_TEXT = {
-      idle: '尚未定位', locating: '定位中', unsupported: '這個瀏覽器不支援定位，紀錄不會附上 GPS。',
-      denied: '沒有定位權限，紀錄不會附上 GPS。到瀏覽器設定允許定位後再按一次。', failed: '這次沒有定位成功，可以再試一次。'
+      idle: '尚未定位', locating: '定位中', unsupported: '這個瀏覽器不支援定位，這筆紀錄不會有 GPS，我們就不知道你的觀察位置。',
+      denied: '你沒有允許定位，這筆紀錄不會有 GPS，我們就不知道你的觀察位置。到瀏覽器設定允許定位後再按一次。', failed: '這次沒有定位成功，這筆紀錄不會有 GPS。請再按一次。'
     };
     function renderGeo() {
       $('#geo-text').textContent = geo.state === 'ok' ? `${geo.text}（精確度約 ${geo.acc} 公尺）` : GEO_TEXT[geo.state];
