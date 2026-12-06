@@ -294,7 +294,10 @@
     @media (hover: hover) { .pin:hover { color: var(--color-accent-ink); } .pin:hover::before { background: var(--color-accent); } }
     .stage-frame.is-practising .pin { display: none; }
     .dirs { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.5; }
-    .dir { display: inline-flex; align-items: center; gap: var(--space-xs); }
+    .dir { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); }
+    .dir-count { padding: 0 var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .dir-count b { color: var(--color-ink); }
+    .stage-frame.is-practising ~ .dirs .dir-count { visibility: hidden; }
     .site-notes { display: grid; gap: var(--space-lg); align-content: start; }
     .site-notes h4 { margin-bottom: var(--space-2xs); }
     .site-notes p { color: var(--color-ink-2); }
@@ -683,7 +686,7 @@
       <section class="container section" id="routes" aria-labelledby="routes-title">
         <div class="section-head">
           <h2 id="routes-title">校園三條觀察路線</h2>
-          <p>每個觀察點示範一種容易算錯的情況。看懂之後按「練習計數」，換你自己數一輪。</p>
+          <p>每個觀察點會先自動示範：螞蟻越線時標出 +1，不計的情況標出原因，下方的示範隻次跟著增加。看懂之後按「練習計數」，換你自己數一輪。</p>
         </div>
         <div class="segmented site-tabs" id="site-tabs" role="radiogroup" aria-label="選擇觀察點"></div>
         <div class="sites" id="sites"></div>
@@ -1327,7 +1330,7 @@
 
     function resetSim(site, mode) {
       const ants = buildAnts(site, mode === 'practice');
-      site.sim = { mode, ants, t: 0, gap: 0, truth: { d1: 0, d2: 0 }, posed: false, length: 30 };
+      site.sim = { mode, ants, t: 0, gap: 0, truth: { d1: 0, d2: 0 }, pulses: [], posed: false, length: 30 };
     }
 
     function advanceAnt(sim, ant, dt, ratio, widthPx) {
@@ -1351,8 +1354,11 @@
           nx = ant.x + dx * k; ny = ant.y + dyRaw * k; budget = 0;
         }
         // The counting rule itself: the body centre (thorax) has to pass the line.
-        if (ant.x < LINE_X && nx >= LINE_X) sim.truth.d1 += 1;
-        else if (ant.x > LINE_X && nx <= LINE_X) sim.truth.d2 += 1;
+        const crossed = ant.x < LINE_X && nx >= LINE_X ? 'd1' : ant.x > LINE_X && nx <= LINE_X ? 'd2' : '';
+        if (crossed) {
+          sim.truth[crossed] += 1;
+          sim.pulses.push({ dir: crossed, y: ny, t: sim.t, below: !!KIND_LABELS[ant.kind] });
+        }
         ant.walk += Math.hypot(nx - ant.x, (ny - ant.y) * ratio) * widthPx / 100;
         ant.x = nx; ant.y = ny;
       }
@@ -1526,6 +1532,37 @@
       ctx.fillStyle = 'rgba(28, 25, 23, .9)'; roundedRect(ctx, x, y, tw, th, 5); ctx.fill();
       ctx.fillStyle = '#f6f2ea'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText(text, x + 7, y + 10.5);
+      return { x, y, w: tw, h: th };
+    }
+
+    // While the demo loop plays, every crossing leaves a short "+1" tag just past the line, in the
+    // colour of its direction, so the counting rule can be watched before it is practised.
+    const PULSE_LIFE = 1.6;
+    function drawPulses(ctx, sim, w, h, taken) {
+      ctx.font = '600 12px "Red Hat Text", "Noto Sans TC", "PingFang TC", sans-serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      sim.pulses.forEach(p => {
+        const age = sim.t - p.t;
+        if (age < 0 || age > PULSE_LIFE) return;
+        const first = p.dir === 'd1';
+        const text = first ? '方向一 +1' : '方向二 +1';
+        const tw = ctx.measureText(text).width + 14, th = 20;
+        const x = first ? w / 2 + 8 : w / 2 - 8 - tw;
+        const rise = Math.min(1, age / 0.3) * 6;
+        // A tag sits above its crossing, or below when a hint is already there; the side is chosen once.
+        const spot = below => clamp(p.y / 100 * h + (below ? 14 + rise : -34 - rise), 34, h - th - 4);
+        if (p.side === undefined) {
+          const clear = below => !taken.some(r => x < r.x + r.w + 4 && x + tw + 4 > r.x && spot(below) < r.y + r.h + 4 && spot(below) + th + 4 > r.y);
+          p.side = [p.below, !p.below].find(clear) ?? p.below;
+        }
+        const y = spot(p.side);
+        ctx.globalAlpha = age > PULSE_LIFE - 0.4 ? (PULSE_LIFE - age) / 0.4 : 1;
+        ctx.fillStyle = first ? '#2f6f47' : '#f1703b';
+        roundedRect(ctx, x, y, tw, th, 5); ctx.fill();
+        ctx.fillStyle = first ? '#fbf9f5' : '#1c1917';
+        ctx.fillText(text, x + 7, y + 10.5);
+      });
+      ctx.globalAlpha = 1;
     }
 
     function drawSite(site) {
@@ -1548,10 +1585,12 @@
         drawAnt(ctx, ant, ant.x / 100 * w, ant.y / 100 * h, scale);
       });
       if (sim.mode === 'demo') {
+        const hints = [];
         sim.ants.forEach(ant => {
           if (sim.t < ant.t0 || ant.done || !KIND_LABELS[ant.kind]) return;
-          drawAntLabel(ctx, KIND_LABELS[ant.kind], ant.x / 100 * w, ant.y / 100 * h, w, h, site.pins);
+          hints.push(drawAntLabel(ctx, KIND_LABELS[ant.kind], ant.x / 100 * w, ant.y / 100 * h, w, h, site.pins));
         });
+        if (site.pins) drawPulses(ctx, sim, w, h, hints); // the three sites; the hero card keeps its own tally
       }
       return true;
     }
@@ -1604,8 +1643,8 @@
                 ${s.pins.map((p, i) => `<button type="button" class="pin" style="left:${p.x}%;top:${p.y}%" data-pin="${s.id}-${i}" aria-label="標記 ${i + 1}：${esc(p.title)}">${i + 1}</button>`).join('')}
               </div>
               <ul class="dirs">
-                <li class="dir"><span class="sw sw-1" aria-hidden="true"></span><b>方向一</b>${icon('right')}${esc(s.dir1)}</li>
-                <li class="dir"><span class="sw sw-2" aria-hidden="true"></span><b>方向二</b>${icon('left')}${esc(s.dir2)}</li>
+                <li class="dir"><span class="sw sw-1" aria-hidden="true"></span><b>方向一</b>${icon('right')}${esc(s.dir1)}<span class="dir-count" aria-hidden="true">示範 <b id="demo-${s.id}-d1">0</b> 隻次</span></li>
+                <li class="dir"><span class="sw sw-2" aria-hidden="true"></span><b>方向二</b>${icon('left')}${esc(s.dir2)}<span class="dir-count" aria-hidden="true">示範 <b id="demo-${s.id}-d2">0</b> 隻次</span></li>
               </ul>
               <div class="practice" id="practice-${s.id}" data-site="${s.id}"></div>
             </div>
@@ -1649,7 +1688,7 @@
           <div class="practice-intro">
             <button type="button" class="btn btn-ink" data-act="start">${icon('play')} 練習計數</button>
             <button type="button" class="btn" data-act="pause" data-loop-toggle>${site.paused ? '播放動畫' : '暫停動畫'}</button>
-            <p>一輪大約 30 秒。螞蟻的身體中段越過紅線時，按對應方向的 +1。</p>
+            <p>上面正在示範怎麼算。看懂後按「練習計數」自己數一輪，大約 30 秒：螞蟻的身體中段越過紅線時，按對應方向的 +1。</p>
           </div>`;
         return;
       }
@@ -1754,6 +1793,16 @@
         site.onScreen = !observer;
         site.w = 600; site.h = 360;
         site.practice = { phase: 'idle', user: { d1: 0, d2: 0 }, result: null };
+        // The demo loop mirrors its count under the stage; a practice round never does (that is the answer).
+        const shownTally = { d1: -1, d2: -1 };
+        site.onTally = truth => {
+          if (site.sim.mode !== 'demo') return;
+          ['d1', 'd2'].forEach(dir => {
+            if (truth[dir] === shownTally[dir]) return;
+            shownTally[dir] = truth[dir];
+            $(`#demo-${site.id}-${dir}`).textContent = truth[dir];
+          });
+        };
         resetSim(site, 'demo');
         renderPractice(site);
         if (observer) observer.observe(site.canvas);
