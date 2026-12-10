@@ -952,12 +952,6 @@
                 </div>
 
                 <div class="field">
-                  <label for="rec-media">影像檔名編號（日期_地點） <span class="req">*</span></label>
-                  <input type="text" id="rec-media" class="num" autocomplete="off" />
-                  <p class="field-error" id="err-rec-media" hidden></p>
-                </div>
-
-                <div class="field">
                   <label for="rec-notes">現場觀察、干擾與搬運備註 <span class="req" id="notes-req" hidden>*</span></label>
                   <textarea id="rec-notes" rows="2" placeholder="記錄停留現象、搬運物品（不清楚請寫「搬運不明物」）、清掃或行人干擾..."></textarea>
                   <p class="field-error" id="err-rec-notes" hidden></p>
@@ -2122,7 +2116,7 @@
     const DRAFT_FIELDS = {
       point: 'rec-point', customPoint: 'rec-custom-point', date: 'rec-date', time: 'rec-time', observer: 'rec-observer',
       weather: 'rec-weather', ground: 'rec-ground', sunlight: 'rec-sunlight', dir1Def: 'rec-dir1-def', dir2Def: 'rec-dir2-def',
-      status: 'rec-status', minutes: 'rec-minutes', dir1: 'rec-dir1', dir2: 'rec-dir2', media: 'rec-media', notes: 'rec-notes'
+      status: 'rec-status', minutes: 'rec-minutes', dir1: 'rec-dir1', dir2: 'rec-dir2', notes: 'rec-notes'
     };
     const isMissingStatus = status => String(status || '').startsWith('缺值');
 
@@ -2145,14 +2139,8 @@
         });
       }
       syncCounterDefs();
-      syncMediaPlaceholder();
     }
 
-    function syncMediaPlaceholder() {
-      const date = ($('#rec-date').value || localDate()).replace(/-/g, '');
-      const point = $('#rec-point').value === 'NEW' ? 'D' : $('#rec-point').value;
-      $('#rec-media').placeholder = `例如：${date}_Point${point}_01.mp4`;
-    }
 
     function syncStatusFields() {
       const status = $('#rec-status').value;
@@ -2217,7 +2205,6 @@
       need('rec-observer', '請填觀察者姓名。');
       need('rec-dir1-def', '請寫下方向一怎麼定義。');
       need('rec-dir2-def', '請寫下方向二怎麼定義。');
-      need('rec-media', '請填影像檔名編號。');
 
       const status = $('#rec-status').value;
       const missing = isMissingStatus(status);
@@ -2250,7 +2237,7 @@
           dir1Def: val('rec-dir1-def'), dir2Def: val('rec-dir2-def'),
           dir1, dir2,
           minutes: missing ? 0 : 5,
-          status, media: val('rec-media'), notes: val('rec-notes')
+          status, media: '', notes: val('rec-notes')
         }
       };
     }
@@ -2292,7 +2279,7 @@
       } else {
         // Keep what stays the same between sessions (point, date, observer, weather...) and
         // clear what belongs to one session only, so the next start time is not the old one.
-        ['rec-time', 'rec-dir1', 'rec-dir2', 'rec-media', 'rec-notes'].forEach(id => { $(`#${id}`).value = ''; });
+        ['rec-time', 'rec-dir1', 'rec-dir2', 'rec-notes'].forEach(id => { $(`#${id}`).value = ''; });
         $$('.flash', $('#record-form')).forEach(el => el.classList.remove('flash'));
         $('#rec-status').value = '完整5分鐘';
         syncStatusFields();
@@ -2328,7 +2315,7 @@
       $('#rec-custom-point').value = known ? '' : rec.point;
       const assign = { 'rec-date': rec.date, 'rec-time': rec.time, 'rec-observer': rec.observer, 'rec-weather': rec.weather,
         'rec-ground': rec.ground, 'rec-sunlight': rec.sunlight, 'rec-dir1-def': rec.dir1Def, 'rec-dir2-def': rec.dir2Def,
-        'rec-status': rec.status, 'rec-media': rec.media, 'rec-notes': rec.notes };
+        'rec-status': rec.status, 'rec-notes': rec.notes };
       Object.entries(assign).forEach(([fieldId, value]) => { $(`#${fieldId}`).value = value == null ? '' : value; });
       syncPointFields(false);
       syncStatusFields();
@@ -2408,7 +2395,6 @@
                   </dl>`}
               <dl class="record-meta">
                 <div><dt>觀察者</dt><dd>${esc(rec.observer)}</dd></div>
-                <div><dt>影像</dt><dd>${esc(rec.media)}</dd></div>
                 ${rec.gps ? `<div><dt>GPS</dt><dd class="num">${esc(rec.gps)}</dd></div>` : ''}
                 ${rec.notes ? `<div><dt>備註</dt><dd>${esc(rec.notes)}</dd></div>` : ''}
               </dl>
@@ -2429,7 +2415,7 @@
         '天氣', '地表狀況', '日照情況',
         '方向一定義', '方向二定義',
         '方向一隻次', '方向二隻次', '總通過隻次(5分鐘)', '每分鐘通過率(隻次/分鐘)',
-        '有效分鐘數', '場次狀態', '影像檔名編號', '現場觀察與搬運備註',
+        '有效分鐘數', '場次狀態', '現場觀察與搬運備註',
         'GPS', 'GPS精確度(公尺)'
       ];
       const cell = value => {
@@ -2448,7 +2434,7 @@
         const rate = rateIsValid(r) ? ((r.dir1 + r.dir2) / 5).toFixed(2) : '';
         return [
           r.point, r.date, r.time, r.observer, r.weather, r.ground, r.sunlight, r.dir1Def, r.dir2Def,
-          missing ? '' : r.dir1, missing ? '' : r.dir2, total, rate, r.minutes, r.status, r.media, r.notes,
+          missing ? '' : r.dir1, missing ? '' : r.dir2, total, rate, r.minutes, r.status, r.notes,
           r.gps || '', r.gpsAcc ?? ''
         ].map(cell).join(',');
       });
@@ -2497,7 +2483,6 @@
       form.addEventListener('submit', handleSave);
       form.addEventListener('input', e => {
         if (e.target.id === 'rec-dir1-def' || e.target.id === 'rec-dir2-def') syncCounterDefs();
-        if (e.target.id === 'rec-date') syncMediaPlaceholder();
         const slot = $(`#err-${e.target.id}`);
         if (slot) { slot.hidden = true; e.target.removeAttribute('aria-invalid'); }
         saveDraft();
